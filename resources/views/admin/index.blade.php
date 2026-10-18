@@ -1,0 +1,11 @@
+@extends('layouts.admin')
+@section('title', 'Administrator workspace — Electric Mobility Store')
+@section('admin-content')
+<section class="account-shell container">
+    <div class="page-intro"><h1>Administrator workspace</h1><p>Welcome, {{ auth()->user()->name }}. Your administrator access is active.</p></div>
+    <div class="account-grid">
+        <section class="identity-panel"><h2>Signed in securely</h2><dl><div><dt>Administrator</dt><dd>{{ auth()->user()->name }}</dd></div><div><dt>Email</dt><dd>{{ auth()->user()->email }}</dd></div></dl></section>
+        <section class="account-next"><h2>Your demo catalogue.</h2><dl class="dashboard-counts"><div><dt>Categories</dt><dd>{{ $categoryCount }}</dd></div><div><dt>Active products</dt><dd>{{ $activeCount }}</dd></div><div><dt>Inactive products</dt><dd>{{ $inactiveCount }}</dd></div></dl><div class="editor-actions"><a class="button button-dark" href="{{ route('admin.products.index') }}">Manage products</a><a class="text-link" href="{{ route('admin.categories.index') }}">Manage categories</a></div></section>
+    </div>
+</section>
+@endsection

@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import './phase-two.css';
+@import './phase-three.css';
+@source '../views/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

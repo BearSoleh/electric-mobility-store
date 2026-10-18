@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="620" viewBox="0 0 840 620" fill="none">
+  <title>Electric mobility diagram — academic placeholder</title>
+  <rect x="24" y="24" width="792" height="572" rx="286" fill="#E5EBD9"/>
+  <circle cx="420" cy="310" r="220" stroke="#CAD5BB" stroke-width="1.5"/>
+  <path d="M106 463h628" stroke="#ADBBA1" stroke-width="2"/>
+  <g stroke="#365A36" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="233" cy="365" r="97" stroke-width="8"/>
+    <circle cx="617" cy="365" r="97" stroke-width="8"/>
+    <circle cx="233" cy="365" r="79" stroke="#94A786" stroke-width="2"/>
+    <circle cx="617" cy="365" r="79" stroke="#94A786" stroke-width="2"/>
+    <path d="m233 365 114-155 76 155H233Zm114-155h201L423 365m125-155 69 155m-69-155-22-56h65m-244 56-18-45m-36 0h74" stroke-width="10"/>
+    <path d="m423 365 24 35h29" stroke-width="7"/>
+    <circle cx="423" cy="365" r="17" fill="#F5F5ED" stroke-width="5"/>
+  </g>
+  <path d="m461 254-24 33h20l-8 27 31-40h-22l3-20Z" fill="#365A36"/>
+</svg>
