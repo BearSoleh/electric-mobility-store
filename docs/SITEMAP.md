@@ -1,36 +1,28 @@
-# Sitemap dan wireframe awal
+# Sitemap dan skrin semasa
 
-Status: DRAF untuk semakan pelajar. Route cadangan di bawah belum merupakan fungsi tersedia.
+Fasa4, 18 Oktober2026. Jadual berikut ialah routes sebenar; tiada pautan kepada modul masa depan. Design Fasa2/3 dan label Shop kekal. Wireframes diluluskan: PHASE_3_DESIGN.md dan PHASE_4_DESIGN.md; sistem visual ../DESIGN.md.
 
-Route **sebenar Fasa 3**, 18 Oktober 2026: public GET /, /about, /shop, /shop/category/{category:slug}, /products/{product:slug}; guest GET/POST /register, /login, /admin/login; auth POST /logout dan GET /account; auth+admin GET /admin serta resource categories/products. Shop kini menuju /shop. Wireframe: PHASE_3_DESIGN.md; token visual kekal ../DESIGN.md. Jadual hala tuju di bawah turut mengandungi fungsi masa depan yang belum dibina.
-
-Resource admin: GET /admin/categories|products (index), GET .../create, POST ... (store), GET .../{id} (show), GET .../{id}/edit, PUT/PATCH .../{id} (update), DELETE .../{id} (empty category delete/product soft archive). Media: GET /product-media/{product}/main dan /product-media/{product}/gallery/{image}; visible atau admin sahaja. Route menggunakan model ID pada admin/media dan slug pada public. Cart/checkout/orders/contact/video belum ditawarkan.
-
-| Akses | Route cadangan | Tujuan |
+| Akses | Route | Skrin/tindakan |
 |---|---|---|
-| Public | `/` | Homepage placeholder Fasa 1; storefront penuh kemudian |
-| Public | `/shop`, `/shop/category/{slug}`, `/products/{slug}` | Senarai, kategori, detail produk |
-| Public | `/about`, `/contact`, `/cart` | Maklumat, pertanyaan, cart |
-| Guest | `/login`, `/register` | Authentication pelanggan |
-| Auth | `/checkout` GET/POST | Checkout manual/demo |
-| Auth + owner | `/checkout/confirmation/{order}` | Pengesahan pesanan |
-| Auth | `/account`, `/account/orders` | Profil dan senarai pesanan sendiri |
-| Auth + owner | `/account/orders/{order}` | Detail pesanan sendiri |
-| Auth + admin | `/admin` | Dashboard |
-| Auth + admin | `/admin/products`, `/admin/categories` | CRUD |
-| Auth + admin | `/admin/orders` | Senarai/detail/transisi status |
-| Auth + admin | `/admin/customers` | Read-only |
-| Auth + admin | `/admin/messages` | Fasa selepas pesanan teras |
+| Public | GET /, /about | Homepage dan About |
+| Public | GET /shop, /shop/category/{category:slug}, /products/{product:slug} | Katalog/search/filter/sort/pagination/detail |
+| Public | GET /cart | Cart/live harga dan stok |
+| Public | POST /cart/items/{product} | Add/merge quantity |
+| Public | PATCH/DELETE /cart/items/{productId} | Update mutlak/Remove, termasuk unavailable line |
+| Guest | GET/POST /register, /login, /admin/login | Authentication; register customer sahaja |
+| Auth | POST /logout; GET /account | Logout dan account; profile editing tiada |
+| Auth+customer | GET/POST /checkout | Review dan Place demo order |
+| Auth+customer+owner | GET /checkout/confirmation/{order:order_number} | Confirmation, foreign404 |
+| Auth+customer | GET /account/orders | Own history15/page/filter |
+| Auth+customer+owner | GET /account/orders/{order:order_number} | Immutable snapshot/detail |
+| Auth+admin | GET /admin | Overview+counts, bukan revenue |
+| Auth+admin | /admin/categories, /admin/products | Resource index/create/store/show/edit/update/destroy |
+| Auth+admin | GET /admin/orders, /admin/orders/{order} | Search/filter15/page dan detail |
+| Auth+admin | PATCH /admin/orders/{order}/status | Allowed status+named confirmation |
+| Visible atau admin | GET /product-media/{product}/main, /product-media/{product}/gallery/{image} | Private ID-based media, ownership/visibility |
 
-Semua write route menggunakan CSRF dan authorization server-side. Route resource dan binding mengikuti Laravel; direct URL diuji 403/404 mengikut polisi akhir.
+Resource CRUD: GET index/create/show/edit, POST store, PUT/PATCH update, DELETE empty category/product soft archive. Semua writes CSRF, server validation/authorization; checkout10/min/customer, cart60/min/session+IP. Guest protected routes ke login sesuai; customer admin403; admin customercheckout/history403; foreign order404. Admin bindings ID, public product/category slug, customer order_number.
 
-Wireframe cadangan, bukan reka bentuk penyerahan pelajar:
+Skrin commerce menambah cart rows+summary, checkout satu halaman form+summary, confirmation, own order history/detail dan admin list/status. Desktop dua kolum commerce; tablet/telefon satu kolum; menu/fields/focus/status messages ikut komponen sedia ada. Screenshot sampel1280/768/360 di qa/PHASE_4_RESULTS.md, bukan semua kombinasi state/viewport.
 
-1. Fasa 1 homepage: nama demo, tajuk ringkas, notis prototaip akademik, ilustrasi placeholder tempatan dan status setup. Tiada CTA ke route yang belum wujud.
-2. UI shell kemudian: header/nav -> kandungan utama -> footer, menu mudah alih dengan keyboard/focus yang jelas.
-3. Homepage penuh: hero/Shop CTA -> empat kategori -> produk featured -> video berizin beserta caption/fallback.
-4. Shop/detail: carian/penapis/sort -> grid -> pagination; detail dengan gambar, fakta disahkan, stok dan quantity/cart action.
-5. Account/checkout: borang berlabel dengan error berdekatan input, ringkasan RM dan notis manual/demo yang jelas.
-6. Admin: navigation konsisten, ringkasan, jadual berhalaman, borang validasi dan confirmation tindakan.
-
-Gaya semasa: Outfit setempat, charcoal/forest/cream/lime mengikut DESIGN.md; layout diperiksa pada360/768/1280. Wireframe teknikal Fasa 3 diluluskan pengguna dan diimplementasikan. Kuantiti/cart/video pada cadangan masa depan di atas belum tersedia.
+Tiada routes contact/video/customer directory/profile editor/realpayment/shipping/restore/purge dalam Fasa4. Fasa5/deployment memerlukan pengesahan baharu. Draf teknikal ini bukan pengganti sitemap/storyboard asal pelajar.

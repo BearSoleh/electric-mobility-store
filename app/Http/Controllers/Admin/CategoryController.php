@@ -46,7 +46,7 @@ class CategoryController extends Controller
             $this->conflict($e);
         }
 
-return redirect()->route('admin.categories.show', $category)->with('status', 'Category created.');
+        return redirect()->route('admin.categories.show', $category)->with('status', 'Category created.');
     }
 
     public function show(Category $category): View
@@ -72,7 +72,7 @@ return redirect()->route('admin.categories.show', $category)->with('status', 'Ca
             $this->conflict($e);
         }
 
-return redirect()->route('admin.categories.show', $category)->with('status', 'Category updated.');
+        return redirect()->route('admin.categories.show', $category)->with('status', 'Category updated.');
     }
 
     public function destroy(Request $request, Category $category): RedirectResponse

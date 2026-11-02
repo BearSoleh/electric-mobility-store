@@ -1,6 +1,6 @@
 # Senarai semak pelajar dan klien
 
-Dikemas kini: 18 Oktober 2026. PENDING tidak bermaksud ditolak. Pengesahan lisan dalam chat direkod sebagai laporan pengguna, bukan dokumen rasmi yang telah diperiksa.
+Dikemas kini: 2 November 2026. PENDING tidak bermaksud ditolak. Pengesahan lisan dalam chat direkod sebagai laporan pengguna, bukan dokumen rasmi yang telah diperiksa.
 
 | Perkara | Pemilik | Status / bukti |
 |---|---|---|
@@ -19,7 +19,7 @@ Dikemas kini: 18 Oktober 2026. PENDING tidak bermaksud ditolak. Pengesahan lisan
 | Video promosi/instruksi berizin | Pelajar/klien | PENDING; narasi sendiri, tiada suara AI |
 | Windows/PowerShell, PHP, Composer, Node/npm, Git | Pembangun | DETECTED; lihat ENVIRONMENT.md |
 | PHP fileinfo/pdo_mysql/zip | Pembangun/pengguna | VERIFIED aktif |
-| MySQL Server dan sambungan DB | Pembangun | VERIFIED: MySQL8.4.9, emobility_fyp dan DB ujian berasingan; 7 migrations/12 jadual setiap schema selepas tiga migration katalog additive. Proses pengguna perlu dimulakan selepas reboot |
+| MySQL Server dan sambungan DB | Pembangun | VERIFIED: MySQL8.4.9, emobility_fyp dan DB ujian berasingan; 9 migrations/14 jadual setiap schema selepas katalog+order migrations additive. Proses pengguna perlu dimulakan selepas reboot |
 | Rahsia DB hanya setempat | Pembangun/pengguna | Wajib .env/.local diabaikan Git; jangan hantar kata laluan dalam chat |
 | Briefing PDF sumber asal | Pelajar | PENDING; tiada dalam workspace |
 | Destinasi deployment | Pengguna | PENDING; tiada deployment dibenarkan sekarang |
@@ -27,4 +27,6 @@ Dikemas kini: 18 Oktober 2026. PENDING tidak bermaksud ditolak. Pengesahan lisan
 | Media konsep AI sementara | Pengguna/pembangun | DIGUNAKAN berlabel academic concept; provenance direkod, bukan aset asal pelajar/klien |
 | Admin website sebenar | Pengguna | CREATED_BY_USER melalui hidden CLI; satu admin disahkan, row asal kekal, tiada password dalam chat/repo |
 | Fasa 3 katalog/CRUD | Pengguna | APPROVED_IN_CHAT: "Alright boleh proceed", 18 Oktober 2026; implementasi/QA teknikal siap, UAT pelajar belum |
-| Fasa 4 cart/checkout/orders | Pengguna | NOT_APPROVED; belum dimulakan |
+| Fasa 4 cart/checkout/orders | Pengguna | APPROVED_IN_CHAT: "Alright proceed"; implementasi/QA teknikal siap, lihat qa/PHASE_4_RESULTS.md; UAT pelajar belum |
+| Fasa 5 QA/kemasan | Pengguna | APPROVED_IN_CHAT dengan "Proceed", 2 November2026; siap teknikal dalam skop diperiksa, lihat qa/PHASE_5_RESULTS.md. Multimedia berizin masih PENDING |
+| Fasa 6 dan deployment | Pengguna | NOT_APPROVED; belum dimulakan |

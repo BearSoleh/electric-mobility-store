@@ -17,7 +17,7 @@
         @endforeach
     </div>
     @if($categories->isEmpty())<p class="preview-note">The demo catalogue is being prepared. Visit the shop to check available listings.</p>@endif
-    <p class="preview-note">Concept images · Academic demo catalogue. Prices and availability are fictional; ordering is not available.</p>
+    <p class="preview-note">Concept images · Academic demo catalogue. Prices and availability are fictional. Demo ordering only; no payment or real delivery.</p>
 </section>
 @if($featured->isNotEmpty())
 <section class="featured-section container"><div class="section-heading"><h2>Featured demo products.</h2><a class="text-link" href="{{ route('shop.index') }}">View all products</a></div><div class="product-grid featured-grid">@foreach($featured as $product)<x-product-card :product="$product" />@endforeach</div></section>

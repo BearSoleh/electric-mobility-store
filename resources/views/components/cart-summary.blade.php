@@ -1,0 +1,3 @@
+<h2>Order summary</h2>
+<dl class="commerce-totals"><div><dt>{{ $cart->canCheckout?'Subtotal':'Subtotal of available items' }}</dt><dd>{{ App\Support\Money::format(App\Support\Money::fromMinorUnits($cart->subtotalMinor),12) }}</dd></div><div><dt>Demo shipping</dt><dd>{{ App\Support\Money::format($shippingFee) }}</dd></div><div class="commerce-grand-total"><dt>{{ $cart->canCheckout?'Total':'Available items total' }}</dt><dd>{{ App\Support\Money::format(App\Support\Money::fromMinorUnits($cart->subtotalMinor+App\Support\Money::toMinorUnits($shippingFee)),12) }}</dd></div></dl>
+<p class="commerce-muted">Academic demo only. No payment is collected and no real delivery is arranged.</p>

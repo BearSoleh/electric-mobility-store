@@ -3,7 +3,7 @@ const navigation = document.querySelector('[data-navigation]');
 const header = document.querySelector('[data-header]');
 const mobileViewport = window.matchMedia('(max-width: 900px)');
 
-if (menuButton && navigation) {
+if (menuButton && navigation && header) {
     const setMenu = (open, returnFocus = false) => {
         navigation.classList.toggle('is-open', open);
         navigation.hidden = mobileViewport.matches && !open;
@@ -31,6 +31,7 @@ if (menuButton && navigation) {
             if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         }
     });
+    header.setAttribute('data-navigation-ready', '');
 }
 document.querySelectorAll('[data-password-toggle]').forEach((button) => {
     button.addEventListener('click', () => {

@@ -124,6 +124,6 @@ class ProductMediaTest extends TestCase
         $this->post('/admin/products', $this->productPayload(['main_image' => $this->conceptFile()]))->assertSessionHasErrors('images');
         $this->assertDatabaseCount('products', 1);
         $this->patch('/admin/products/'.$product->id, $this->productPayload(['main_image' => $this->conceptFile()]))->assertSessionHasErrors('images');
-        $this->assertSame('products/old.png',$product->fresh()->main_image_path);
+        $this->assertSame('products/old.png', $product->fresh()->main_image_path);
     }
 }

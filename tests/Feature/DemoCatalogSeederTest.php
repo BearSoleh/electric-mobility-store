@@ -59,6 +59,6 @@ class DemoCatalogSeederTest extends TestCase
         $this->assertSame('User-owned product', $conflict->fresh()->name);
         $this->assertFalse(Product::where('demo_key', 'bicycle-001')->exists());
         $this->assertFalse(Product::where('demo_key', 'bike-001')->exists());
-        $this->assertDatabaseCount('users',0);
+        $this->assertDatabaseCount('users', 0);
     }
 }

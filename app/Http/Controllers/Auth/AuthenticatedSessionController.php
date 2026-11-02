@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Support\CheckoutDestination;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -38,10 +39,8 @@ class AuthenticatedSessionController extends Controller
     private function signedIn(LoginRequest $request): RedirectResponse
     {
         $request->session()->regenerate();
-        // Phase 2 has one protected landing per role; never trust an external or wrong-role intended URL.
-        $request->session()->forget('url.intended');
 
-        return to_route($request->user()->isAdmin() ? 'admin.dashboard' : 'account');
+        return to_route(CheckoutDestination::consume($request->user(), $request->session()));
     }
 
     public function destroy(Request $request): RedirectResponse

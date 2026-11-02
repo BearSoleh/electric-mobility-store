@@ -3,6 +3,9 @@
 use Illuminate\Support\Str;
 
 return [
+    'block' => true,
+    'lock_path' => storage_path('framework/cache/session-locks'),
+    'block_wait_seconds' => 10,
 
     /*
     |--------------------------------------------------------------------------

@@ -1,60 +1,34 @@
-# Cadangan schema dan ERD
+# Schema dan ERD sebenar
 
-Status: users dan katalog Fasa 3 sudah tersedia; orders/contact dan kolum masa depan dalam jadual cadangan di bawah belum dibina. Schema sebenar dihuraikan dahulu. Pelajar mesti menyemak dan menghasilkan diagram asal untuk penilaian.
+Fasa4, 18 Oktober2026. Sembilan migrations Ran dan14 jadual setiap schema: tiga standard Laravel, users.role, tiga katalog dan dua order additive. Schema aplikasi emobility_fyp; ujian emobility_fyp_testing. Tiada reset/drop/reinitialize. Pelajar menyemak dan menghasilkan diagram asal untuk penilaian.
 
-## Schema sebenar Fasa 3, 18 Oktober 2026
-
-Tujuh migrations Ran pada setiap schema: tiga standard Laravel, users.role dan tiga jadual katalog additive. Setiap schema mempunyai12 jadual termasuk migrations/framework. Aplikasi mempunyai satu admin ciptaan pengguna, empat kategori dan empat produk demo; fixtures ujian dibersihkan. Tiada reset/drop atau perubahan migration asal.
-
-| Jadual aplikasi | Kolum sebenar |
+| Jadual | Kolum sebenar |
 |---|---|
-| users | id, name, email unique, email_verified_at, password, remember_token, role string20 indexed defaultcustomer, timestamps; tiada phone |
-| categories | id, name100, slug120 unique, description nullable, is_active defaulttrue indexed, demo_key64 nullable unique internal, timestamps |
-| products | id, category_id FK restrict, name160, slug180 unique, brand100 nullable, sku64 nullable unique, short_description300 nullable, description text, price decimal12,2, compare_at_price decimal12,2 nullable, stock_quantity unsigned integer, sale_status20 standard, is_featured defaultfalse indexed, is_active defaultfalse indexed, is_demo defaulttrue, demo_key64 nullable unique internal, main_image_path nullable, timestamps, deleted_at |
+| users | id, name, email unique, email_verified_at, password, remember_token, role string20 indexed defaultcustomer, timestamps; tiada phone/profile editor |
+| categories | id, name100, slug120 unique, description nullable, is_active indexed defaulttrue, demo_key64 nullable unique internal, timestamps |
+| products | id, category_id FK restrict, name160, slug180 unique, brand100 nullable, sku64 nullable unique, short_description300 nullable, description text, price/compare_at_price decimal12,2 (compare nullable), stock_quantity unsigned integer, sale_status20 standard, is_featured indexed defaultfalse, is_active indexed defaultfalse, is_demo defaulttrue, demo_key64 nullable unique, main_image_path nullable, timestamps, deleted_at |
 | product_images | id, product_id FK restrict, image_path, alt_text160, sort_order unsigned smallint, timestamps |
+| orders | id, order_number40 unique, user_id FK restrict, checkout_key char36 unique, request_fingerprint char64, cart_nonce char36, cart_version unsigned bigint, customer_name100, customer_email254, phone25, shipping_address_line_1/2 varchar200 (line2 nullable), city100, state100, postcode5, country100 defaultMalaysia, currency char3 defaultMYR, subtotal/shipping_fee/total decimal14,2, order_status20 indexed defaultpending_payment, payment_status20 defaultunpaid, payment_method20 defaultmanual_demo, is_demo defaulttrue, notes nullable text, stock_deducted_at/stock_restored_at/confirmed_at/processing_at/completed_at/cancelled_at nullable timestamps, status_updated_by nullable FK users restrict, timestamps |
+| order_items | id, order_id FK restrict, product_id FK restrict, product_name_snapshot160, sku_snapshot64 nullable, unit_price decimal12,2, quantity unsigned integer, line_total decimal14,2, timestamps; unique(order_id,product_id) |
 
-Harga input0–9,999,999.99 sehingga dua decimal; compare-at mesti lebih besar, stok integer0–1,000,000. Wang dikendalikan sebagai string decimal/integer sen. Produk baru defaultinactive; seeder eksplisit sahaja menyediakan empat active+featured demo. Public memerlukan active category+product, bukan archived. Nullable SKU berganda dibenarkan. Gallery maksimumdua dikuatkuasakan request+writer row lock; FK/unique ialah constraint DB. sale_status hanya standard dalam Fasa 3; video/specifications/source_url/phone/orders belum ada.
-
-```mermaid
-erDiagram
-    CATEGORIES ||--o{ PRODUCTS : contains
-    PRODUCTS ||--o{ PRODUCT_IMAGES : has
-```
-
-## Cadangan fasa berikutnya — belum diluluskan
+orders tambahan index(user_id,created_at) dan(order_status,created_at). FK produk/order/customer/actor tidak cascade; product_id **bukan nullable/SET NULL**. Product soft-delete mengekalkan referensi sejarah; OrderItem belongsTo Product dengan withTrashed. Order/items guarded; hanya service allowlist menulis. Tiada edit/delete snapshots/order routes.
 
 ```mermaid
 erDiagram
     USERS ||--o{ ORDERS : places
+    USERS o|--o{ ORDERS : updates_status
     CATEGORIES ||--o{ PRODUCTS : contains
     PRODUCTS ||--o{ PRODUCT_IMAGES : has
     ORDERS ||--|{ ORDER_ITEMS : contains
-    PRODUCTS o|--o{ ORDER_ITEMS : references
+    PRODUCTS ||--o{ ORDER_ITEMS : snapshots
 ```
 
-Semua jadual mempunyai `id` bigint unsigned primary key dan timestamps kecuali pelarasan rangka kerja yang didokumenkan kelak.
+Harga produk input0–9,999,999.99; compare-at lebih besar; stok0–1,000,000. Semua wang decimal string/integer sen, bukan float. Total order memerlukan format eksplisit12 digit integer, tidak memperluas had harga produk. Quantity1–99 dan maksimum20 jenis dikuatkuasakan server. Malaysia16 negeri/wilayah, postcode string5digit memelihara leading zero.
 
-| Jadual | Kolum cadangan |
-|---|---|
-| users | name, email unique, password hash, role customer/admin, phone nullable; kolum auth standard Laravel |
-| categories | name, slug unique, description nullable, is_active boolean |
-| products | category_id FK, name, slug unique, brand nullable, sku unique nullable, short_description nullable, description, price decimal(12,2), compare_at_price nullable, stock_quantity unsigned integer, sale_status standard/preorder, is_featured, is_active, main_image_path nullable, video_url nullable, specifications JSON nullable, source_url nullable, deleted_at nullable |
-| product_images | product_id FK, image_path, alt_text, sort_order |
-| orders | order_number unique, user_id FK, customer_name, customer_email, phone, shipping_address_line_1, shipping_address_line_2 nullable, city, state, postcode, country default Malaysia, subtotal/shipping_fee/total decimal(12,2), order_status, payment_status, payment_method manual_demo, notes nullable |
-| order_items | order_id FK, product_id FK nullable, product_name_snapshot, sku_snapshot nullable, unit_price/line_total decimal(12,2), quantity unsigned integer |
-| contact_messages | name, email, message, status new/reviewed; selepas aliran pesanan teras |
+Checkout menyimpan snapshot nama/SKU/harga/quantity/totals/alamat. Unique checkout key+fingerprint normalized details mencegah duplicate; changed details409, retry sama memulangkan order asal. Category shared locks→product locks tersusun dan atomic transaction memastikan semakan semasa serta deduction sekali. GET cart/checkout tidak mencipta order.
 
-Hubungan Eloquent: Category hasMany Product; Product belongsTo Category dan hasMany ProductImage; User hasMany Order; Order belongsTo User dan hasMany OrderItem; OrderItem belongsTo Product secara nullable.
+Status: pending_payment→confirmed/cancelled; confirmed→processing/cancelled; processing→completed; completed/cancelled terminal. Cancel lock order→produk termasuk archived, tambah quantity kepada **stok semasa** sekali, cap1,000,000 dan rollback seluruh transaksi jika satu line gagal. payment sentiasa unpaid/manual_demo/is_demo; tiada auto-expiry pending stocks.
 
-Constraint dan polisi cadangan:
+Sebelum perubahan users1/categories4/products4/images0. Selepas QA data asal dibanding row hashes private dan kekal sama; orders0/order_items0 dalam aplikasi, tiada QA fixtures sebenar. Hanya MySQL ujian memakai fixtures sintetik/cleanup. Rahsia/backup SQL kekal private .local.
 
-- Harga/stok >=0; quantity >=1; compare_at_price, jika ada, melebihi price. Indeks category_id, is_active, user_id dan order_status.
-- Block pemadaman kategori berproduk. Product dinyahaktif/soft-delete; hard-delete kelak tidak boleh memadam sejarah order. FK order_items.product_id boleh SET NULL sambil mengekalkan snapshot.
-- `users` yang mempunyai pesanan tidak dipadam secara cascade; pemadaman/anonymization akaun memerlukan polisi berasingan.
-- Tolak stok sekali ketika pesanan sah diletakkan; cancellation memulangkan stok tepat sekali dalam transaction. Status dan stok dikunci sebelum perubahan.
-- Cadangan state: pending_payment -> confirmed/cancelled; confirmed -> processing/cancelled; processing -> completed. completed/cancelled terminal. Ini perlu semakan sebelum implementasi checkout.
-- Status pembayaran berasingan daripada order. Demo tidak menetapkan `paid` atau mendakwa pemprosesan bayaran sebenar.
-- Token checkout unik berasaskan pengguna dan penanda stock deduction/restoration diperlukan dalam reka bentuk terperinci Fasa checkout; nama/struktur akhir diluluskan ketika itu.
-- Preorder dimatikan dalam MVP sehingga peraturan klien disahkan.
-
-Rekod sejarah Fasa 2: empat migrations/9 jadual, users0 sebelum pengguna mencipta admin. Keadaan semasa ialah schema Fasa 3 di bahagian atas; orders/order_items/contact dan kolum tambahan pada cadangan kekal belum dibina.
+Fasa berikutnya belum diluluskan: contact_messages, profile phone/editing, video/specifications/source_url/preorder dan polisi restore/purge. Cadangan lama subtotal12,2 atau nullable product FK telah digantikan oleh schema Fasa4 diluluskan di atas. Rujuk PHASE_4_DESIGN.md dan qa/PHASE_4_RESULTS.md untuk bukti/batasan.

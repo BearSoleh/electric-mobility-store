@@ -3,6 +3,7 @@
 @section('auth-content')
     <h1 id="auth-title">{{ $adminOnly ? 'Administrator sign in' : 'Welcome back.' }}</h1>
     <p class="form-intro">{{ $adminOnly ? 'Sign in with your administrator account to access the workspace.' : 'Sign in to your Electric Mobility account.' }}</p>
+    @if(!$adminOnly && session('checkout_after_auth'))<p class="form-note">Sign in to continue your demo checkout. Your cart will be kept.</p>@endif
     @if($errors->any())<div class="form-alert" role="alert">We could not sign you in. Check the message below.</div>@endif
     <form method="POST" action="{{ route($adminOnly ? 'admin.login.store' : 'login.store') }}" class="auth-form" data-submit-form>
         @csrf

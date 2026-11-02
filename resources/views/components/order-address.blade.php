@@ -1,0 +1,2 @@
+<address class="order-address">{{ $order->customer_name }}<br>{{ $order->customer_email }}<br>{{ $order->phone }}<br>{{ $order->shipping_address_line_1 }}@if($order->shipping_address_line_2)<br>{{ $order->shipping_address_line_2 }}@endif<br>{{ $order->postcode }} {{ $order->city }}<br>{{ $order->state }}, {{ $order->country }}</address>
+@if($order->notes)<h3 class="order-notes-heading">Order notes</h3><p class="plain-copy">{{ $order->notes }}</p>@endif

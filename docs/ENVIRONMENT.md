@@ -147,3 +147,42 @@ Semakan kod bebas membuktikan shared form input tidak memaparkan nilai edit/attr
 Browser sintetik menggunakan server8001 pada emobility_fyp_testing dan akaun sintetik, bukan admin sebenar. Create/read/update/delete kategori kosong; create/validation/edit/deactivate/soft archive produk serta retained input disemak. Public search Urban satu hasil dan detail scooter/out-of-stock diperiksa. Screenshot sebenar viewport1280/768/360, semakan visual bebas dan bounded recheck akhir tersedia: [laporan QA](qa/PHASE_3_RESULTS.md). Overflow native upload pada360 dibaiki melalui minmax/min-width dan file input constraints; lebar akhir360/scroll349 termasuk keyboard focus. Tablet768/scroll757 dan capture sah. Reviewer visual: ship dalam skop screenshot disemak, tiada finding material berbaki.
 
 Batasan: file chooser browser timeout, jadi upload UI NOT_VERIFIED walaupun multipart binary JPEG/PNG/WebP+rollback/limit Feature tests PASS. Semua kombinasi filter/sort/pagination/empty/missing-image tidak diperiksa browser; Feature tests meliputinya. Tiada slow-network/Firefox/peranti fizikal/full accessibility atau parallel concurrency checkout/UAT didakwa. Restore/reassign archived dan cleanup fail media lama ditangguh; kategori dengan archived child kekal dilindungi. Impeccable loader gagal cache luar workspace, tiada engine dipasang; spec/DESIGN/kod/screenshots digunakan. EFORGE/iFYP/aset pelajar masih pending. **Fasa4 belum diluluskan/dimulakan.**
+
+## Draf Fasa 4 — 18 Oktober 2026
+
+Selepas pengguna meluluskan simpanan GitHub sampai Fasa3, commit b73d3cd disahkan local/remote sepadan. Audit permulaan perancangan: branch setup/phase-1, working tree clean. Master629 baris/hash asal, README/PRODUCT/DESIGN/schema/Phase3 QA dan auth/routes/services/test guard dibaca. Vendor SessionManager/StartSession menyokong config global session blocking; rujukan Laravel13/MySQL8.4 rasmi disemak untuk sessions/transactions/locking/deadlocks.
+
+Permintaan semasa ialah **design dan plan untuk semakan sebelum implementasi**. PHASE_4_DESIGN.md/PHASE_4_PLAN.md dicipta sebagai DRAF. README/PRODUCT/DEVELOPMENT_PLAN/DECISIONS/dokumen ini dibackup ke private .local/backups/phase-4-planning/<run> sebelum diubah. Hanya dokumentasi ditulis; tiada application source/config/tests/migration/seed/database/server/runtime diubah, tiada install/commit/push/deployment. Baseline66/494 ialah hasil terakhir sebelum GitHub, tidak dijalankan semula atau dianggap hasil Fasa4. Semua ujian Fasa4 masih PLANNED/NOT_RUN. Kelulusan docs diperlukan sebelum pelaksanaan.
+
+
+## Fasa 4 — hasil akhir dan pemulihan, 18–19 Oktober 2026
+
+Bahagian planning terdahulu ialah sejarah sebelum pengguna "Alright proceed" meluluskan kedua-dua dokumen dan pelaksanaan inline. Fasa4 kini siap teknikal; Fasa5/Gitcommit-push Fasa4/deployment tidak diluluskan. Master629baris dibaca, hash asal kekal. Website English/Shop dan DESIGN Fasa2/3 dikekalkan.
+
+Source+SQL private dibackup sebelum perubahan: .local/backups/phase-4/20261018-221821/; preservation.json menyimpan hashes/counts sahaja, SQL sensitif tidak versioned. Closeoutdocs tambahan dibackup .local/backups/phase-4-closeout/<run> sebelum mengganti draf yang telah dibaca. Ledger .local/phase4-progress.md dikekalkan, branch asal setup/phase-1/HEADb73d3cd tanpa worktree/commit/push. Tiada initialize/reset/drop/fresh/RefreshDatabase atau fixture akaun sebenar.
+
+Hasil: sessioncart/quote, customercheckout/confirmation/history, adminordersearch/status, exactmoney/snapshots, atomicinventory/idempotency/restock. Tepatdua migrations additive test dahulu kemudian aplikasi: orders dan order_items. User model defaultcustomer ditambah supaya registermodel dalam memori selaras defaultDB; role tetapbukanfillable.
+
+| Pemeriksaan penutupan | Hasil sebenar |
+|---|---|
+| Suite akhir selepas format/cleanup | **112 tests/1122 assertions PASS**,21,900ms |
+| Race targeted | **12 tests/108 assertions PASS**,13,993ms; independentPHP/DBconnections/HttpKernel/barriers |
+| Review regression | RED2fail→GREEN2/14; checkoutwaitbeyondoldlease dan ownerprocessdeath |
+| Pint | Penuh membetulkan5fail whitespace, kemudian --test PASS |
+| Build | PASS Vite8.3.4, CSS37.85kB/JS2.10kB, gzip9.04/0.85kB |
+| Composer | validate --no-check-publish dan check-platform-reqs PASS; tiada dependency baharu |
+| PHP syntax/routes | PASS117 fail app/bootstrap/routes/tests/database/config; route:list --except-vendor PASS |
+| Schema |14jadual dan9migrations setiap schema, bukan28jadual aplikasi |
+| Aplikasi | users1/categories4/products4/images0/orders0/order_items0; originalrowhashes semua unchanged |
+| Ujian selepas cleanup | users/categories/products/images/orders/items semuanya0; migrations9 kekal |
+| Rahsia/fixtures | Credentialmarker QA tiada; .env/.local/private media ignored; screenshots sintetik sahaja |
+| Master |47EB3B9261637558FB0F8A84A3A270DA757C5C724DDD980BC772951C7B03D7A4 |
+| DESIGN |056D9EE3149283C4A2D7AC45E527F82E140B727715F170C7735FECB6F0DA1C42; byteunchanged |
+
+Semakan kod bebas:1Important finitelease120s boleh tamat ketika checkoutmasihmenunggu; minorconfirmationUTC/MYT. Satu batch fix menukar blocking kepada OSflock sepanjang read→handle→sessionsave, timeoutwait10/503/RetryAfter10; stablehashedlockfiles private tidakdiunlinkaktif, OSreleaseketikaprosesmati. Regressionmereproduksi keduaduaFAILsebelumfix danPASSselepasnya; fullsuiteakhirPASS. Ini mengganti finiteleaseasal tanpa melemahkan DBlocks. Skop satuhost/localfilesystem menyokongflock, bukan multi-host/multithreaddeployment.
+
+BrowserQA8001+testDB+syntheticcustomer/admin: cart/loginpreserve→invalidphone retainedaddress/focus→checkout/confirmationrefresh/history; admincancel/stokrestored, confirm/process/complete, paymenttetapunpaid. Finalrecheckcheckout/MYT/checkboxnativecomponent berjaya. Viewports360/768/1280 sampled tanpa horizontaloverflow; consolewarn/error kosong. Visualreview **ship** pada capturematrix,1Minorcheckbox dibetulkan, boundedrecheck **resolved/ship at fixscope**. Tiada fullsecondreviewdidakwa.
+
+Codex tertutup dua kali semasa closeout; MySQL/server ikutberhenti. Instanceexisting dihidupkan dengan scripts/Start-Database.ps1 tanpa initialize/reset; privateQAmarker membenarkan scopedcleanup tepat selepasrestart. Credentialmarker dibuang. Hanya serverQA8001 dihentikan/tiadaproses; MySQL3306 dan aplikasi8000 loopback dipulihkan. Ujian akhir selepas pemulihan/cleanup di atas. FotoearlyQAunstyleddiasingkanprivate; bukancapturefinal.
+
+Semua reviewrulings/costs, concurrencycases, screenshots dan NOT_VERIFIED ada dalam [qa/PHASE_4_RESULTS.md](qa/PHASE_4_RESULTS.md). No-JSbrowser/Firefox/perantifizikal/fullaccessibility/slow-network/old-newauthsessionIDconcurrency bukanPASS; nativeforms/source/Feature terpisahdaribuktibrowser. EFORGE/izin/iFYP/asetpelajar/narasi/UAT tetap pending. Tiada paidflag, gateway/penghantaransebenar, autoexpirypendingstocks atauFasa5.

@@ -2,7 +2,7 @@
 
 Prototaip FYP individu berasaskan Laravel, Blade tersuai, Tailwind/Vite dan MySQL. Spesifikasi induk: [EFORGE_FYP_CODEX_MASTER_PROMPT.md](EFORGE_FYP_CODEX_MASTER_PROMPT.md).
 
-**Skop semasa: Fasa 3 siap.** Website English dengan **Shop**, katalog MySQL, carian/penapis/sort/pagination, halaman produk dan CRUD kategori/produk admin. Home/About dan authentication Fasa 2 dikekalkan. Empat kategori dan empat produk sintetik berlabel DEMO tersedia; harga/stok bukan inventori sebenar. EFORGE masih calon klien. Cart, checkout dan orders menunggu kelulusan fasa seterusnya.
+**Skop semasa: Fasa 4 siap teknikal; QA dan kemasan Fasa 5 siap dalam skop diperiksa pada 2 November 2026.** Website English dengan **Shop**, katalog/CRUD admin, session cart, checkout akademik, sejarah pesanan sendiri dan pengurusan status pesanan admin. Home/About, authentication dan design Fasa 2/3 dikekalkan. Empat kategori/produk sintetik berlabel DEMO tersedia. Harga/stok rekaan; semua pesanan unpaid/demo tanpa pembayaran atau penghantaran sebenar. EFORGE masih calon klien. Video berizin kekal pending; Fasa 5 penuh belum selesai. Lihat [bukti dan batasan QA Fasa 5](docs/qa/PHASE_5_RESULTS.md).
 
 ## Jalankan pada komputer ini
 
@@ -69,7 +69,7 @@ php -d extension=intl artisan db:show
 
 `intl` dimuatkan bagi arahan ringkasan DB sahaja kerana extension itu belum aktif secara global; `php.ini` tidak diubah oleh setup ini.
 
-Suite semasa: **66 tests, 494 assertions PASS**. Ujian DB memakai MySQL `emobility_fyp_testing`, sudah tersedia pada komputer ini, dengan transaction rollback setiap fixture dan guard sebelum query. PHPUnit memaksa kedua-dua env/server serta mengosongkan inherited `DB_URL`; DB aplikasi `emobility_fyp` tidak digunakan untuk fixtures. Jangan gunakan `migrate:fresh` atau `RefreshDatabase` terhadap data aplikasi.
+Suite semasa: **112 tests, 1,122 assertions PASS**. Ujian DB memakai MySQL `emobility_fyp_testing` dengan guard/env+server override serta `DB_URL` kosong. Kebanyakan fixtures dirollback; 12 ujian proses serentak menggunakan fixtures committed milik run dan cleanup IDs tepat kerana connection berasingan mesti melihat data sama. Jangan jalankan suite serentak dengan browser QA atau suite lain pada schema ini. DB aplikasi `emobility_fyp` tidak digunakan sebagai fixture; jangan reset atau gunakan `migrate:fresh`/`RefreshDatabase`.
 
 Pada komputer/checkout baharu, pentadbir MySQL perlu menyediakan database sintetik bernama tepat `emobility_fyp_testing` dan memberi akaun aplikasi hak pada schema itu sahaja. Gunakan host/user/password setempat yang betul; jangan salin kelayakan ke dokumentasi. Selepas memastikan database tersebut milik ujian sahaja, jalankan migration tambahan secara eksplisit:
 
@@ -84,7 +84,7 @@ Remove-Item Env:DB_URL
 php artisan test
 ```
 
-Arahan ini untuk terminal baharu tanpa override DB terdahulu. Jangan reset database yang sudah mengandungi data. Browser QA menggunakan server sementara pada DB ujian dan fixture sintetik yang telah dibersihkan; akaun sebenar tidak digunakan. MySQL locking/inventory akan diuji pada fasa checkout.
+Arahan ini untuk terminal baharu tanpa override DB terdahulu. Jangan reset database yang sudah mengandungi data. Browser QA menggunakan server sementara pada DB ujian dan fixture sintetik yang telah dibersihkan; akaun sebenar tidak digunakan. MySQL locking/inventory dan session overlap telah dibuktikan12 kes proses sebenar Fasa4.
 
 ## Dokumentasi dan sumbangan pelajar
 
@@ -100,10 +100,21 @@ Reka bentuk/pelan Fasa 3 diluluskan dengan "Alright boleh proceed" pada 18 Oktob
 
 Demo sudah disediakan pada komputer ini. Pada database baharu yang telah dimigrate, seeder pilihan ialah `php artisan db:seed --class=DemoCatalogSeeder`. Ia create-only berdasarkan internal demo_key, tidak menimpa edit atau mencipta pengguna. Jangan jalankan seeder umum `DatabaseSeeder` skeleton yang mencipta Test User. Jangan salin database atau rahsia setempat untuk submission awam.
 
-**Fasa 4 belum diluluskan atau dimulakan.** Izin klien/iFYP, media pelajar dan UAT sebenar masih pending.
+Fasa 4 diluluskan dengan "Alright proceed" dan dilaksanakan inline. Lihat [reka bentuk](docs/PHASE_4_DESIGN.md), [pelan](docs/PHASE_4_PLAN.md) dan [hasil QA serta batasan](docs/qa/PHASE_4_RESULTS.md). Backup source+SQL private sebelum perubahan ada dalam `.local/backups/phase-4/20261018-221821/`. Dua migration additive telah dijalankan pada database ujian dahulu, kemudian aplikasi; 9 migrations/14 jadual setiap schema. Akaun admin dan katalog asal kekal. Izin klien/iFYP, media pelajar dan UAT sebenar masih pending.
+
+## Cuba demo Fasa 4
+
+1. Buka [Shop](http://127.0.0.1:8000/shop), pilih produk In stock, tentukan quantity dan Add to cart. [Cart](http://127.0.0.1:8000/cart) menyokong Update/Remove; maksimum20 jenis dan99 unit setiap produk, tertakluk stok. Sesi idle120 minit; logout mengosongkan cart.
+2. Sign in/register sebagai **customer** untuk checkout. Cart dikekalkan selepas authentication. Masukkan butiran demo Malaysia dan acknowledgement, kemudian Place demo order. Semakan harga/stok dilakukan server; review sah20 minit. Shipping demo defaultRM0 melalui `DEMO_SHIPPING_FEE` dalam konfigurasi setempat.
+3. Lihat confirmation dan My account → My Orders. Pesanan sendiri sahaja boleh dibaca. Retry key yang berjaya dengan butiran sama memulangkan pesanan asal; refresh confirmation tidak membuat pesanan baharu.
+4. Sign in sebagai admin pada [Admin Orders](http://127.0.0.1:8000/admin/orders). Admin tidak boleh checkout sebagai customer. Pilih transisi yang ditawarkan dan tandakan confirmation bernama pesanan.
+
+Pending payment → Confirmed/Cancelled; Confirmed → Processing/Cancelled; Processing → Completed. Completed/Cancelled terminal. Cancel memulangkan stok kepada nilai semasa sekali sahaja, termasuk produk archived. Payment **sentiasa unpaid/manual_demo**. Pending stock tidak luput automatik; admin perlu cancel pesanan demo yang tidak diteruskan. Tiada gateway, bank/QR, email, receipt, shipping API atau checkout sebenar.
+
+Session blocking menggunakan OS file lock pada host/fail sistem setempat yang sama sehingga session disimpan, dengan masa menunggu10 saat dan respons503/Retry-After. Fail lock private stabil tidak dipadam ketika request mungkin masih berjalan. Multi-host/multithreaded deployment memerlukan reka bentuk lock dan ujian baharu; tiada deployment diluluskan.
 
 ## Simpanan kod di GitHub
 
-Repository: [BearSoleh/electric-mobility-store](https://github.com/BearSoleh/electric-mobility-store). Pengguna membenarkan commit dan push keadaan sehingga Fasa 3 pada 18 Oktober 2026; larangan commit/push dalam rekod terdahulu merujuk sesi pembangunan sebelum kebenaran ini. Kelulusan ini tidak memulakan Fasa 4 atau deployment.
+Repository: [BearSoleh/electric-mobility-store](https://github.com/BearSoleh/electric-mobility-store), branch `setup/phase-1`. Simpanan awal sehingga Fasa3 dibenarkan pada18Oktober2026. Pada2November2026, pengguna membenarkan pembaikan dua minor Fasa5 serta commit/push perubahan Fasa4/5 untuk kemas kini klien. Larangan commit/push dalam rekod lama ialah status sejarah sebelum kelulusan ini. Video berizin/UAT masih pending; kelulusan simpanan kod tidak meliputi deployment.
 
 Git menyimpan source, migrations, demo seeder, aset konsep sumber dan dokumentasi. `.env`, `.local`, SQL backup, media private yang diupload, runtime storage, vendor/node_modules dan build tidak dimasukkan. Clone repo tidak memulihkan akaun admin atau data MySQL. Pemulihan mesin lain memerlukan setup dependencies/environment serta backup database/media berasingan; jangan reset database sedia ada atau menyalin rahsia ke GitHub.

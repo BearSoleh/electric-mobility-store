@@ -1,0 +1,1 @@
+<div class="form-field"><label for="status">Order status</label><select name="status" id="status"><option value="">All statuses</option>@foreach(App\Enums\OrderStatus::cases() as $option)<option value="{{ $option->value }}" @selected(request('status')===$option->value)>{{ $option->label() }} (demo)</option>@endforeach</select></div>
