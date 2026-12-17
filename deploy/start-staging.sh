@@ -33,6 +33,15 @@ su -s /bin/sh www-data -c '
     php artisan view:cache
 '
 
+# PHP runs as an Apache module and needs prefork as the only active MPM.
+for mpm in event worker; do
+    for ext in load conf; do
+        file="/etc/apache2/mods-enabled/mpm_$mpm.$ext"
+        if [ -e "$file" ] || [ -L "$file" ]; then unlink "$file"; fi
+    done
+done
+a2enmod mpm_prefork
 printf 'Listen %s\n' "$PORT" > /etc/apache2/ports.conf
 sed -i "s/<VirtualHost .*>/<VirtualHost *:$PORT>/" /etc/apache2/sites-available/000-default.conf
+apache2ctl configtest
 exec apache2-foreground
