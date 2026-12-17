@@ -11,6 +11,11 @@ Use fictional details for demo registrations and orders. The demo does not proce
 4. Check the commit in Railway under the `staging` environment and the `eforge-staging` service.
    After it succeeds, check `/up`, the homepage, product photos, `/shop`, `/about` and `/contact` over HTTPS.
 
+If a push does not trigger a build, open the service's Settings → Source. Confirm the branch
+is `staging` and auto-deploy is enabled. The Railway GitHub App needs access to
+`BearSoleh/electric-mobility-store` only. Compare the deployment commit with
+`git rev-parse origin/staging` before sharing the preview.
+
 ## Runtime
 
 The root Dockerfile builds the front end and serves Laravel through Apache. The service domain
