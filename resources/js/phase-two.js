@@ -3,6 +3,13 @@ const navigation = document.querySelector('[data-navigation]');
 const header = document.querySelector('[data-header]');
 const mobileViewport = window.matchMedia('(max-width: 900px)');
 
+if (header && document.querySelector('#main > .hero:first-child')) {
+    const updateHeader = () => header.toggleAttribute('data-at-top', window.scrollY <= 0);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+}
+
 if (menuButton && navigation && header) {
     const setMenu = (open, returnFocus = false) => {
         navigation.classList.toggle('is-open', open);

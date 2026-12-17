@@ -45,7 +45,7 @@ class AdminFormRenderingTest extends TestCase
     {
         foreach (['/login' => 2, '/register' => 4] as $url => $count) {
             $dom = $this->form($url);
-            $this->assertSame($count, $dom->query('//input[@type="text" or @type="email" or @type="password"][@required]')->length);
+            $this->assertSame($count, $dom->query('//main//input[@type="text" or @type="email" or @type="password"][@required]')->length);
             $this->assertSame(0, $dom->query('//input[@type="password"][@value!=""]')->length);
         }
     }

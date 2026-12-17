@@ -11,6 +11,20 @@ class CatalogBrowsingTest extends TestCase
 {
     use UsesIsolatedDatabaseTransactions;
 
+    public function test_comparison_shows_visible_models_and_only_offers_in_stock_items(): void
+    {
+        $available = Product::factory()->create(['name' => 'City test model']);
+        $soldOut = Product::factory()->create(['stock_quantity' => 0]);
+        $archived = Product::factory()->create(['name' => 'Archived test model']);
+        $archived->delete();
+        $this->get('/')->assertOk()->assertSee('Compare Specifications')
+            ->assertSee($available->name)->assertSee($soldOut->name)->assertDontSee($archived->name)
+            ->assertSee('—')->assertSee('Out of stock')
+            ->assertSee(route('products.show', $available->slug))
+            ->assertSee('action="'.route('cart.items.store', $available).'"', false)
+            ->assertDontSee('action="'.route('cart.items.store', $soldOut).'"', false);
+    }
+
     public function test_listing_category_detail_and_home_exclude_hidden_records(): void
     {
         $visible = Product::factory()->create(['name' => 'Visible demo', 'is_featured' => true, 'stock_quantity' => 0]);

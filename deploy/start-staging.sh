@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+
+# A single Railway Free volume keeps both SQLite and private product images.
+data=/var/www/html/storage/app
+if [ -n "${RAILWAY_PROJECT_ID:-}" ] && [ "${RAILWAY_VOLUME_MOUNT_PATH:-}" != "$data" ]; then
+    echo "Mount the staging volume at $data before deployment." >&2
+    exit 1
+fi
+[ "$APP_ENV" = staging ] && [ "$DB_CONNECTION" = sqlite ] && [ "$DB_DATABASE" = "$data/staging.sqlite" ] || exit 1
+chown www-data:www-data "$data"
+if [ -z "${APP_KEY:-}" ]; then
+    if [ ! -s "$data/.staging-key" ]; then
+        (umask 077; php -r 'echo "base64:".base64_encode(random_bytes(32));' > "$data/.staging-key")
+    fi
+    APP_KEY=$(cat "$data/.staging-key")
+    export APP_KEY
+fi
+export APP_URL="${APP_URL:-https://${RAILWAY_PUBLIC_DOMAIN:-localhost}}"
+export APP_NAME="Electric Mobility Store — Academic Demo"
+
+# Volumes are mounted at runtime, after Railway's pre-deploy phase.
+su -s /bin/sh www-data -c '
+    set -eu
+    touch "$DB_DATABASE"
+    php artisan package:discover --no-interaction
+    php artisan migrate --force --no-interaction
+    if [ ! -f storage/app/.catalog-seeded ]; then
+        php artisan db:seed --class=DemoCatalogSeeder --force --no-interaction
+        touch storage/app/.catalog-seeded
+    fi
+    php artisan config:cache
+    php artisan view:cache
+'
+
+printf 'Listen %s\n' "$PORT" > /etc/apache2/ports.conf
+sed -i "s/<VirtualHost .*>/<VirtualHost *:$PORT>/" /etc/apache2/sites-available/000-default.conf
+exec apache2-foreground

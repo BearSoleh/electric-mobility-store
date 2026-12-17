@@ -13,6 +13,29 @@ class AdminProductTest extends TestCase
 {
     use BuildsCatalogRequests, UsesIsolatedDatabaseTransactions;
 
+    public function test_specifications_are_validated_and_shared_across_the_catalogue(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $payload = $this->productPayload([
+            'motor_w' => '500', 'max_range_km' => '65.5',
+            'battery_v' => '48', 'battery_ah' => '15.25', 'is_featured' => '0',
+        ]);
+        $this->post('/admin/products', $payload)->assertSessionHasNoErrors();
+        $product = Product::where('sku', $payload['sku'])->firstOrFail();
+        $this->get('/admin/products/'.$product->id.'/edit')->assertOk()->assertSee('name="battery_ah"', false);
+        foreach (['/', '/shop', '/products/'.$product->slug, '/admin/products/'.$product->id] as $url) {
+            $this->get($url)->assertOk()->assertSee('500W')->assertSee('65.5 km')->assertSee('48V 15.25Ah');
+        }
+
+        $this->patch('/admin/products/'.$product->id, array_replace($payload, [
+            'motor_w' => '0', 'max_range_km' => '-5', 'battery_v' => '1e3', 'battery_ah' => '5.555',
+        ]))->assertSessionHasErrors(['motor_w', 'max_range_km', 'battery_v', 'battery_ah']);
+        $this->patch('/admin/products/'.$product->id, array_replace($payload, [
+            'motor_w' => '350', 'battery_ah' => '', 'max_range_km' => '',
+        ]))->assertSessionHasNoErrors();
+        $this->get('/')->assertSee('350W')->assertSee('48V')->assertDontSee('15.25Ah')->assertDontSee('65.5 km');
+    }
+
     public function test_all_product_endpoints_are_role_protected(): void
     {
         $product = Product::factory()->create();

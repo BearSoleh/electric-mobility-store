@@ -1,9 +1,34 @@
 @extends('layouts.app')
-@section('title', 'About — Electric Mobility Store')
+@section('title', 'About EFORGE — Electric Mobility Store')
 @section('content')
 <div class="container">
-    <section class="about-hero"><h1>Small beginnings.<br>Electric possibilities.</h1><p>Electric Mobility Store is an academic prototype exploring how an online shopping experience can bring electric mobility categories together.</p></section>
-    <img class="about-image" src="{{ asset('images/demo/electric-mobility-hero.png') }}" alt="A fictional unbranded electric bicycle, generated as academic concept imagery." width="1536" height="1024">
-    <section class="about-content" aria-labelledby="about-academic-title"><h2 id="about-academic-title">Academic prototype</h2><div><p>This project is being developed in stages as a student-led learning exercise. Its initial categories are Electric Bicycle, Electric Bike, Electric Scooter and Electric Motorcycle.</p><p>The name and concept imagery are temporary. The catalogue uses fictional demo products, prices and availability. Client content and media require permission before use; no partnership or endorsement is claimed.</p><p>Account registration, sign-in, a shopping cart and academic demo orders are available. No payment is collected and no real delivery is arranged.</p><a class="button button-dark" href="{{ route('shop.index') }}">Shop mobility</a></div></section>
+    <section class="store-story" aria-labelledby="story-heading">
+        <div>
+            <h1 id="story-heading" class="store-title">About <br>EFORGE<span>.</span></h1>
+            <p>In 2019, three entrepreneurs founded EFORGE Bikes to make everyday trips around Malaysian cities easier.</p>
+            <p>They spent two years researching and riding different models before choosing which ones to bring to Malaysia. Today, riders can try electric bicycles, bikes, scooters and motorcycles at two showrooms in Selangor.</p>
+            <a class="button button-dark" href="{{ route('contact') }}">Find a showroom <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="story-photos">
+            @foreach(config('showrooms') as $branch => $store)
+                <figure>
+                    @include('components.showroom-photo')
+                    <figcaption>{{ $store['name'] }}</figcaption>
+                </figure>
+            @endforeach
+        </div>
+    </section>
+    <section class="store-support" aria-labelledby="support-heading">
+        <h2 id="support-heading">From the showroom<br>to the workshop.</h2>
+        <div>
+            <h3>Take a test ride</h3>
+            <p>Bring your usual route to the team. Tell them how far you ride, where you park and whether you need to carry your bike upstairs. Try a few models in person to see what fits.</p>
+            <h3>Service and spare parts</h3>
+            <p>EFORGE’s in-house service centre handles repairs and supplies replacement parts. Customers can also bring their ride in for free brake tuning.</p>
+            <h3>Warranty and delivery</h3>
+            <p>Selected electrical components, including the battery, have a limited warranty of six or twelve months, depending on the model and terms. Delivery is free within the Klang Valley.</p>
+        </div>
+    </section>
+    <aside class="academic-note"><strong>Academic prototype</strong> This independent student project uses a demo catalogue and fictional prices. Checkout does not collect payment or arrange delivery.</aside>
 </div>
 @endsection

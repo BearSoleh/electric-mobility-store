@@ -13,7 +13,26 @@ class Product extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['category_id', 'name', 'slug', 'brand', 'sku', 'short_description', 'description', 'price', 'compare_at_price', 'stock_quantity', 'sale_status', 'is_featured', 'is_active'];
+    protected $fillable = [
+        'category_id', 'name', 'slug', 'brand', 'sku', 'short_description', 'description',
+        'price', 'compare_at_price', 'stock_quantity', 'sale_status', 'is_featured', 'is_active',
+        'motor_w', 'max_range_km', 'battery_v', 'battery_ah',
+    ];
+
+    /** @return array<string, string|null> */
+    public function specifications(): array
+    {
+        $battery = array_filter([
+            $this->battery_v !== null ? (float) $this->battery_v.'V' : null,
+            $this->battery_ah !== null ? (float) $this->battery_ah.'Ah' : null,
+        ]);
+
+        return [
+            'Motor' => $this->motor_w !== null ? $this->motor_w.'W' : null,
+            'Max range' => $this->max_range_km !== null ? (float) $this->max_range_km.' km' : null,
+            'Battery' => $battery ? implode(' ', $battery) : null,
+        ];
+    }
 
     protected function casts(): array
     {

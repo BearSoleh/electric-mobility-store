@@ -6,6 +6,44 @@ const { chromium } = require('playwright');
 const baseURL = process.env.QA_BASE_URL || 'http://127.0.0.1:8001';
 assert.equal(new URL(baseURL).hostname, '127.0.0.1', 'Use a local QA server');
 
+test('header overlays the hero only at the top and stays clear of Compare', async () => {
+    const browser = await chromium.launch({ channel: 'chrome', headless: true });
+    try {
+        const page = await browser.newPage({ reducedMotion: 'reduce' });
+        const header = page.locator('.site-header');
+        const checkHeader = async (background) => {
+            await page.waitForFunction(expected => {
+                const element = document.querySelector('.site-header');
+                return getComputedStyle(element).backgroundColor === expected;
+            }, background, { timeout: 3000 });
+            assert.equal((await header.boundingBox()).y, 0);
+            const colors = await header.locator('.site-nav a, .header-icon, .menu-toggle, .header-cta')
+                .evaluateAll(items => items.map(item => getComputedStyle(item).color));
+            assert.ok(colors.every(color => color === 'rgb(255, 255, 255)'));
+        };
+        for (const width of [390, 1440]) {
+            await page.setViewportSize({ width, height: 800 });
+            await page.goto(baseURL);
+            await checkHeader('rgba(0, 0, 0, 0)');
+            assert.equal((await page.locator('.hero').boundingBox()).y, 0);
+            await page.evaluate(() => window.scrollTo(0, 1));
+            await checkHeader('rgb(0, 0, 0)');
+            if (width <= 900) await page.locator('[data-menu-toggle]').click();
+            await header.getByRole('link', { name: 'Compare' }).click();
+            await page.waitForURL('**/#compare');
+            await checkHeader('rgb(0, 0, 0)');
+            const title = await page.locator('#compare-title').boundingBox();
+            assert.ok(title.y >= (await header.boundingBox()).height && title.y < 800);
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await checkHeader('rgba(0, 0, 0, 0)');
+            await page.goto(new URL('/shop', baseURL).href);
+            await checkHeader('rgb(0, 0, 0)');
+        }
+    } finally {
+        await browser.close();
+    }
+});
+
 async function assertFallbackLayout(page, navigation) {
     const headerBox = await page.locator('.site-header').boundingBox();
     const mainBox = await page.locator('main').boundingBox();
@@ -26,6 +64,15 @@ for (const javaScriptEnabled of [false, true]) {
                 await page.goto(baseURL, { waitUntil: 'networkidle' });
                 const menu = page.locator('[data-menu-toggle]');
                 const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
+                const header = page.locator('.site-header');
+                assert.ok(await header.getByAltText('EFORGE').evaluate(image => image.naturalWidth > 0));
+                for (const name of ['Sign in', 'Cart (0)', 'Create account']) {
+                    assert.ok(await header.getByRole('link', { name, exact: true }).isVisible(), name);
+                }
+                if (width > 900) {
+                    const box = await navigation.boundingBox();
+                    assert.ok(Math.abs(box.x + box.width / 2 - width / 2) < 1, 'Menu is centred');
+                }
                 if (javaScriptEnabled && width <= 900) {
                     assert.equal(await navigation.isVisible(), false, 'Enhanced menu starts closed');
                     await menu.click();
@@ -34,7 +81,7 @@ for (const javaScriptEnabled of [false, true]) {
                     assert.equal(padding, width <= 540 ? '20px' : '36px', `Menu spacing at ${width}px`);
                 }
                 assert.equal(await navigation.isVisible(), true, `Navigation reachable at ${width}px`);
-                for (const name of ['Shop', 'About', 'Cart (0)', 'Sign in', 'Create account']) {
+                for (const name of ['Shop', 'Compare', 'About', 'Contact']) {
                     assert.equal(await navigation.getByRole('link', { name, exact: true }).isVisible(), true, `${name} reachable`);
                 }
                 if (javaScriptEnabled && width <= 900) {

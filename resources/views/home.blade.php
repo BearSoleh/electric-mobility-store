@@ -3,9 +3,9 @@
 <section class="hero" aria-labelledby="hero-title">
     <img class="hero-media" src="{{ asset('images/demo/electric-mobility-hero.png') }}" alt="An unbranded electric bicycle in warm architectural light, a fictional academic concept." width="1536" height="1024" fetchpriority="high">
     <div class="hero-content container"><div class="hero-copy">
-        <h1 id="hero-title" aria-label="Move forward. Ride electric."><span>Move</span><span>forward.</span><span>Ride electric.</span></h1>
-        <p>A new perspective on everyday mobility.</p>
-        <div class="hero-actions"><a class="button button-lime" href="{{ route('shop.index') }}">Shop mobility</a><a class="text-link" href="{{ route('about') }}">About this demo</a></div>
+        <h1 id="hero-title"><span>Move forward.</span><span>Ride electric.</span></h1>
+        <p>Explore electric bicycles, bikes, scooters and motorcycles.</p>
+        <div class="hero-actions"><a class="button button-lime" href="{{ route('shop.index') }}">Shop mobility</a><a class="text-link" href="{{ route('about') }}">About EFORGE</a></div>
     </div></div>
     <p class="hero-caption">Concept image · Academic demo</p>
 </section>
@@ -22,6 +22,7 @@
 @if($featured->isNotEmpty())
 <section class="featured-section container"><div class="section-heading"><h2>Featured demo products.</h2><a class="text-link" href="{{ route('shop.index') }}">View all products</a></div><div class="product-grid featured-grid">@foreach($featured as $product)<x-product-card :product="$product" />@endforeach</div></section>
 @endif
+@include('components.model-comparison')
 <section class="project-strip"><div class="container project-strip-inner">
     <h2>A new journey.<br>Built one step at a time.</h2>
     <div><p>Electric Mobility Store — Academic Demo is an independent learning project. Take a look around, get to know the categories and create your account.</p>@auth<a class="button button-dark" href="{{ route('account') }}">Go to my account</a>@else<a class="button button-dark" href="{{ route('register') }}">Create account</a>@endauth</div>

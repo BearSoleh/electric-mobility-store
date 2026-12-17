@@ -15,6 +15,20 @@
 <x-form-input name="short_description" label="Short description (optional)" :value="$product->short_description" maxlength="300" />
 <div class="form-field field-wide"><label for="description">Description</label><textarea id="description" name="description" rows="6" maxlength="10000" required>{{ old('description',$product->description) }}</textarea>@error('description')<p class="field-error">{{ $message }}</p>@enderror<p class="field-hint">Use plain text and only product information you can verify.</p></div>
 </div></section>
+<section class="editor-section">
+    <h2>Specifications</h2>
+    <p class="form-intro">These values appear in the homepage comparison and product listings. Leave unknown values blank.</p>
+    <div class="editor-grid">
+        <x-form-input name="motor_w" label="Motor power (W)" :value="$product->motor_w"
+            type="number" min="1" max="9999999" step="1" />
+        <x-form-input name="max_range_km" label="Maximum range (km)" :value="$product->max_range_km"
+            type="number" min="0.01" max="99999.99" step="0.01" />
+        <x-form-input name="battery_v" label="Battery voltage (V)" :value="$product->battery_v"
+            type="number" min="0.01" max="99999.99" step="0.01" />
+        <x-form-input name="battery_ah" label="Battery capacity (Ah)" :value="$product->battery_ah"
+            type="number" min="0.01" max="99999.99" step="0.01" />
+    </div>
+</section>
 <section class="editor-section"><h2>Pricing &amp; stock</h2><div class="editor-grid">
 <x-form-input name="price" label="Demo price (RM)" :value="$product->price" required inputmode="decimal" hint="Use a number without commas, with up to two decimal places." />
 <x-form-input name="compare_at_price" label="Compare-at price (optional, RM)" :value="$product->compare_at_price" inputmode="decimal" hint="If provided, this must be greater than the demo price." />

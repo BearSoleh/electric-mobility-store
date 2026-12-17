@@ -27,6 +27,7 @@ class ProductRequest extends FormRequest
     public function rules(): array
     {
         $product = $this->route('product');
+        $measurement = ['nullable', 'numeric', 'decimal:0,2', 'between:0.01,99999.99'];
         $image = ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048', 'dimensions:min_width=1,min_height=1,max_width=6000,max_height=6000'];
 
         return [
@@ -34,6 +35,10 @@ class ProductRequest extends FormRequest
             'slug' => ['required', 'string', 'max:180', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', Rule::unique(Product::class)->ignore($product)],
             'sku' => ['nullable', 'string', 'max:64', Rule::unique(Product::class)->ignore($product)], 'brand' => ['nullable', 'string', 'max:100'],
             'short_description' => ['nullable', 'string', 'max:300'], 'description' => ['required', 'string', 'max:10000'],
+            'motor_w' => ['nullable', 'integer', 'between:1,9999999'],
+            'max_range_km' => $measurement,
+            'battery_v' => $measurement,
+            'battery_ah' => $measurement,
             'price' => ['required', 'regex:/^\d{1,7}(?:\.\d{1,2})?$/D'], 'compare_at_price' => ['nullable', 'regex:/^\d{1,7}(?:\.\d{1,2})?$/D'],
             'stock_quantity' => ['required', 'integer', 'min:0', 'max:1000000'], 'sale_status' => ['required', Rule::in(['standard'])],
             'is_active' => ['required', 'boolean'], 'is_featured' => ['required', 'boolean'], 'main_image' => ['nullable', ...$image],

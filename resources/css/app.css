@@ -2,5 +2,9 @@
 @import './phase-two.css';
 @import './phase-three.css';
 @import './phase-four.css';
+@import './storefront.css';
+@import './header.css';
+@import './comparison.css';
+@import './showrooms.css';
 @source '../views/**/*.blade.php';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
