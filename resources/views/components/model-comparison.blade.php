@@ -57,7 +57,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="comparison-note" id="compare-note">Demo catalogue · Prices are in Malaysian ringgit. A dash (—) means the specification is unavailable.</p>
+            <p class="comparison-note" id="compare-note">Prices are in Malaysian ringgit. A dash (—) means the specification is unavailable.</p>
         @endif
     </div>
 </section>

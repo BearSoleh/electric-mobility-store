@@ -29,6 +29,7 @@ class CheckoutTest extends TestCase
         $data = $this->reviewProduct($p);
         $response = $this->post('/checkout', $data + ['total' => '0.00', 'user_id' => 999999, 'payment_status' => 'paid']);
         $order = Order::sole();
+        $this->assertStringStartsWith('ORD-', $order->order_number);
         $response->assertStatus(303)->assertRedirect('/checkout/confirmation/'.$order->order_number);
         $this->assertSame($u->id, $order->user_id);
         $this->assertSame('2400.10', $order->subtotal);

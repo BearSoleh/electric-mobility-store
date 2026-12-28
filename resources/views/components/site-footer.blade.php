@@ -35,7 +35,7 @@
             @include('components.enquiry')
         </div>
         <div class="footer-bottom">
-            <span>Electric Mobility Store — Academic Demo</span>
+            <span>Electric Mobility Store — Academic Project</span>
             <a href="{{ route('admin.login') }}">Administrator sign in</a>
         </div>
     </div>

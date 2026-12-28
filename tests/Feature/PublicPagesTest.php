@@ -25,7 +25,7 @@ class PublicPagesTest extends TestCase
             ->assertSee('Move forward.')->assertSee('Ride electric.')
             ->assertSee('Shop mobility')->assertSee('id="shop"', false)
             ->assertSee('Electric Bicycle')->assertSee('Electric Bike')->assertSee('Electric Scooter')->assertSee('Electric Motorcycle')
-            ->assertSee('Concept images')->assertDontSee('Add to cart')->assertSee('Academic Demo');
+            ->assertSee('Concept images')->assertDontSee('Add to cart')->assertSee('Academic Project');
     }
 
     public function test_contact_provides_two_labelled_pins_without_a_route_between_stores(): void

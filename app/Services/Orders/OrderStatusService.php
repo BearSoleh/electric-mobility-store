@@ -47,7 +47,7 @@ class OrderStatusService
                 return $locked;
             }, attempts: 5);
         } catch (QueryException $e) {
-            Log::error('Demo order status write failed.', ['sqlstate' => (string) $e->getCode(), 'driver_code' => $e->errorInfo[1] ?? null]);
+            Log::error('Order status write failed.', ['sqlstate' => (string) $e->getCode(), 'driver_code' => $e->errorInfo[1] ?? null]);
             $this->invalid('The status could not be saved. Review the order before trying again.');
         }
     }

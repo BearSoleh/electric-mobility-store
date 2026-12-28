@@ -24,7 +24,7 @@ class CheckoutAuthTest extends TestCase
         $this->assertNotSame($old, session()->getId());
         $this->assertNull(session('checkout_after_auth'));
         $this->assertNull(session('url.intended'));
-        $this->get('/checkout')->assertOk()->assertSee('Place demo order');
+        $this->get('/checkout')->assertOk()->assertSee('Place order');
         $this->assertSame(1, app(SessionCart::class)->snapshot()->unitCount);
     }
 

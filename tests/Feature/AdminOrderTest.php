@@ -121,6 +121,6 @@ class AdminOrderTest extends TestCase
         Order::factory()->count(14)->create();
         $this->get('/admin/orders')->assertSee('page=2', false);
         $this->get('/admin/orders/'.$match->id)->assertSee('&lt;script&gt;bad()&lt;/script&gt;', false)->assertDontSee('<script>bad()</script>', false)->assertSee('Unpaid');
-        $this->get('/admin')->assertOk()->assertSee('Total demo orders')->assertSee('Pending demo orders');
+        $this->get('/admin')->assertOk()->assertSee('Total orders')->assertSee('Pending orders');
     }
 }

@@ -118,7 +118,7 @@ class SessionCart
     {
         $p = Product::visible()->findOrFail($id);
         if ($qty > $p->stock_quantity) {
-            throw ValidationException::withMessages(['quantity' => 'The requested quantity is not available. Check the current demo stock.']);
+            throw ValidationException::withMessages(['quantity' => 'The requested quantity is not available. Check the current stock.']);
         }
     }
 

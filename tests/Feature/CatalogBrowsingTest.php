@@ -35,7 +35,7 @@ class CatalogBrowsingTest extends TestCase
         $archived->delete();
         $this->get('/shop')->assertOk()->assertSee('Visible demo')->assertSee('Out of stock')->assertDontSee('Hidden demo')->assertDontSee('Hidden parent demo');
         $this->get('/shop/category/'.$visible->category->slug)->assertOk()->assertSee('Visible demo');
-        $this->get('/products/'.$visible->slug)->assertOk()->assertSee('RM 1,200.00')->assertSee('DEMO')->assertDontSee('Add to cart');
+        $this->get('/products/'.$visible->slug)->assertOk()->assertSee('RM 1,200.00')->assertDontSee('>DEMO</span>', false)->assertDontSee('Add to cart');
         foreach ([$hidden, $hiddenParent, $archived] as $product) {
             $this->get('/products/'.$product->slug)->assertNotFound();
         }

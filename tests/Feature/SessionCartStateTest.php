@@ -61,6 +61,6 @@ class SessionCartStateTest extends TestCase
         $p = Product::factory()->create();
         app(SessionCart::class)->add($p, 1);
         config(['commerce.demo_shipping_fee' => 'not-money']);
-        $this->get('/cart')->assertStatus(503)->assertDontSee('Place demo order');
+        $this->get('/cart')->assertStatus(503)->assertDontSee('Place order');
     }
 }

@@ -14,6 +14,7 @@ use App\Http\Controllers\Storefront\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'customer'])->group(function (): void {
+    Route::patch('/account/name', App\Http\Controllers\Customer\UpdateNameController::class)->name('account.name');
     Route::get('/account/orders', [OrderController::class, 'index'])->name('account.orders.index');
     Route::get('/account/orders/{order:order_number}', [OrderController::class, 'show'])->name('account.orders.show');
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');

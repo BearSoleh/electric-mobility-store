@@ -65,7 +65,7 @@ class CheckoutService
                 $shipping = Money::toMinorUnits($quote->shippingFee);
                 $total = $subtotal + $shipping;
                 $order = new Order;
-                $order->forceFill(array_merge($normalized, ['order_number' => 'DEMO-'.Str::ulid(), 'user_id' => $customer->id, 'checkout_key' => $key, 'request_fingerprint' => $fingerprint, 'cart_nonce' => $quote->cartNonce, 'cart_version' => $quote->cartVersion, 'currency' => 'MYR', 'country' => 'Malaysia', 'subtotal' => Money::fromMinorUnits($subtotal), 'shipping_fee' => $quote->shippingFee, 'total' => Money::fromMinorUnits($total), 'order_status' => OrderStatus::PendingPayment, 'payment_status' => 'unpaid', 'payment_method' => 'manual_demo', 'is_demo' => true, 'stock_deducted_at' => now()]))->save();
+                $order->forceFill(array_merge($normalized, ['order_number' => 'ORD-'.Str::ulid(), 'user_id' => $customer->id, 'checkout_key' => $key, 'request_fingerprint' => $fingerprint, 'cart_nonce' => $quote->cartNonce, 'cart_version' => $quote->cartVersion, 'currency' => 'MYR', 'country' => 'Malaysia', 'subtotal' => Money::fromMinorUnits($subtotal), 'shipping_fee' => $quote->shippingFee, 'total' => Money::fromMinorUnits($total), 'order_status' => OrderStatus::PendingPayment, 'payment_status' => 'unpaid', 'payment_method' => 'manual_demo', 'is_demo' => true, 'stock_deducted_at' => now()]))->save();
                 foreach ($quote->lines as $line) {
                     $p = $products->get($line['product_id']);
                     $item = $order->items()->make();
@@ -82,8 +82,8 @@ class CheckoutService
                     return $this->replay($winner, $fingerprint);
                 }
             }
-            Log::error('Demo checkout write failed.', ['sqlstate' => (string) $e->getCode(), 'driver_code' => $e->errorInfo[1] ?? null]);
-            throw ValidationException::withMessages(['checkout' => 'The demo order could not be saved. Review your cart and try again.']);
+            Log::error('Checkout write failed.', ['sqlstate' => (string) $e->getCode(), 'driver_code' => $e->errorInfo[1] ?? null]);
+            throw ValidationException::withMessages(['checkout' => 'The order could not be saved. Review your cart and try again.']);
         }
     }
 
@@ -96,6 +96,6 @@ class CheckoutService
 
     private function reviewRequired(): never
     {
-        throw ValidationException::withMessages(['checkout' => 'Your cart or checkout review changed or expired. Review the current items, prices and stock before placing a demo order.']);
+        throw ValidationException::withMessages(['checkout' => 'Your cart or checkout review changed or expired. Review the current items, prices and stock before placing an order.']);
     }
 }

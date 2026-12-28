@@ -39,7 +39,7 @@ class OrderAccessTest extends TestCase
             $this->get('/account/orders?'.$query)->assertRedirect('/account/orders')->assertSessionHasErrors();
             $this->get('/account/orders')->assertOk();
         }
-        $this->actingAs(User::factory()->create())->get('/account/orders')->assertSee('No demo orders yet.');
+        $this->actingAs(User::factory()->create())->get('/account/orders')->assertSee('No orders yet.');
     }
 
     public function test_guest_and_customer_admin_matrix_and_no_order_edit_delete_routes(): void

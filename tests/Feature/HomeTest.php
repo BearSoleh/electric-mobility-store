@@ -14,8 +14,8 @@ class HomeTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertViewIs('home')
-            ->assertSee('Electric Mobility Store — Academic Demo')
-            ->assertSee('Academic Demo')
+            ->assertSee('Electric Mobility Store — Academic Project')
+            ->assertSee('Academic Project')
             ->assertSee('alt="EFORGE"', false)
             ->assertSee('aria-label="Sign in"', false)
             ->assertSee('aria-label="Cart (0)"', false);

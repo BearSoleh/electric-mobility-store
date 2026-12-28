@@ -1,1 +1,1 @@
-<span class="order-status">{{ $status->label() }} (demo)</span>
+<span class="order-status">{{ $status->label() }}</span>

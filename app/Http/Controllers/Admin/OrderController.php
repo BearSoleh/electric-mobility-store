@@ -41,6 +41,6 @@ class OrderController extends Controller
         Gate::authorize('updateStatus', $order);
         $service->transition($order, $request->user(), OrderStatus::from($request->validated('expected_status')), OrderStatus::from($request->validated('status')));
 
-        return to_route('admin.orders.show', $order)->with('status', 'Demo order status saved. No payment has been processed.');
+        return to_route('admin.orders.show', $order)->with('status', 'Order status saved. No payment has been processed.');
     }
 }

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title','Manage categories — Electric Mobility Store')
 @section('admin-content')
-<div class="workspace-heading"><div><h1>Categories</h1><p>Organise the demo catalogue and control category visibility.</p></div><a class="button button-lime" href="{{ route('admin.categories.create') }}">Add category</a></div>
+<div class="workspace-heading"><div><h1>Categories</h1><p>Organise the catalogue and control category visibility.</p></div><a class="button button-lime" href="{{ route('admin.categories.create') }}">Add category</a></div>
 <form class="catalog-toolbar" method="GET" action="{{ route('admin.categories.index') }}">
 <div class="form-field"><label for="q">Search categories</label><div class="input-wrap"><input id="q" name="q" maxlength="100" value="{{ $filters['q'] ?? '' }}"></div></div>
 <div class="form-field"><label for="status">Status</label><select id="status" name="status">@foreach(['all'=>'All statuses','active'=>'Active','inactive'=>'Inactive'] as $value=>$label)<option value="{{ $value }}" @selected(($filters['status']??'all')===$value)>{{ $label }}</option>@endforeach</select></div>

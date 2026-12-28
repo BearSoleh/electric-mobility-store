@@ -29,6 +29,6 @@
             <p>Selected electrical components, including the battery, have a limited warranty of six or twelve months, depending on the model and terms. Delivery is free within the Klang Valley.</p>
         </div>
     </section>
-    <aside class="academic-note"><strong>Academic prototype</strong> This independent student project uses a demo catalogue and reference prices. Checkout does not collect payment or arrange delivery.</aside>
+    <aside class="academic-note"><strong>Academic prototype</strong> This independent student project uses a catalogue and reference prices. Checkout does not collect payment or arrange delivery.</aside>
 </div>
 @endsection

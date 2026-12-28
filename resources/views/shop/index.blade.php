@@ -3,8 +3,8 @@
 @section('content')
 <section class="catalog-page container">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span>@if($currentCategory)<a href="{{ route('shop.index') }}">Shop</a><span aria-hidden="true">/</span><span aria-current="page">{{ $currentCategory->name }}</span>@else<span aria-current="page">Shop</span>@endif</nav>
-<div class="catalog-intro"><h1>{{ $currentCategory?->name??'Shop electric mobility.' }}</h1><p>Find your way to move. Browse the academic demo catalogue.</p></div>
-<p class="catalog-notice">Academic demo. Prices are for reference only. Stock quantities are simulated. Demo ordering only; no payment or real delivery.</p>
+<div class="catalog-intro"><h1>{{ $currentCategory?->name??'Shop electric mobility.' }}</h1><p>Find your way to move. Browse the catalogue.</p></div>
+<p class="catalog-notice">Prices are for reference only. Stock quantities are simulated. No payment or delivery is processed.</p>
 @if($errors->any())<div class="form-alert" role="alert"><p>Please check your search or filters:</p><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 <x-catalog-filters :categories="$categories" :filters="$filters" />
 <p class="result-count">{{ $products->total() }} {{ $products->total()===1?'product':'products' }} found</p>
