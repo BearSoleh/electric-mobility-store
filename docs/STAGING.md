@@ -24,5 +24,5 @@ and the container must use the same port. The default is 8080. A single private 
 application key across deployments. Local MySQL data and accounts stay on the development machine.
 
 `deploy/start-staging.sh` runs pending migrations after the volume is mounted. The first start
-loads the demo catalogue only. Keep the volume attached, use one replica, and avoid destructive
+loads the demo categories and sample catalogue. The EforgeCatalogSeeder then imports ten models and hides the four sample products once per volume, tracked by storage/app/.eforge-v1. Keep the volume attached, use one replica, and avoid destructive
 database resets. Keep secrets, private uploads and database backups out of Git.

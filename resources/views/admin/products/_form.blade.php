@@ -33,7 +33,7 @@
 <x-form-input name="price" label="Demo price (RM)" :value="$product->price" required inputmode="decimal" hint="Use a number without commas, with up to two decimal places." />
 <x-form-input name="compare_at_price" label="Compare-at price (optional, RM)" :value="$product->compare_at_price" inputmode="decimal" hint="If provided, this must be greater than the demo price." />
 <x-form-input name="stock_quantity" label="Demo stock quantity" :value="$product->stock_quantity" type="number" min="0" max="1000000" step="1" required />
-</div><p class="field-hint">These are fictional demo values. Pre-orders are not available in this phase.</p></section>
+</div><p class="field-hint">Stock counts are for demo orders only. Pre-orders are not available in this phase.</p></section>
 <section class="editor-section"><h2>Images</h2><p class="form-intro">JPEG, PNG or WebP, up to 2MB each and 6000px per side. Use images you own or have permission to use.</p>
 @if($product->exists && $product->main_image_path)<x-catalog-image :product="$product" class="editor-main-image" />@endif
 <div class="editor-grid"><div class="form-field"><label for="main_image">{{ $product->main_image_path?'Replace main image':'Main image (optional)' }}</label><input id="main_image" name="main_image" type="file" accept="image/jpeg,image/png,image/webp">@error('main_image')<p class="field-error">{{ $message }}</p>@enderror<p class="field-hint">Leave empty to keep the current image.</p></div>

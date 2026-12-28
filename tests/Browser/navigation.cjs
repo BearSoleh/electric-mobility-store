@@ -1,13 +1,13 @@
 // Run against the isolated QA server. Supply Playwright through NODE_PATH.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const launchBrowser = require('./launch.cjs');
 
 const baseURL = process.env.QA_BASE_URL || 'http://127.0.0.1:8001';
 assert.equal(new URL(baseURL).hostname, '127.0.0.1', 'Use a local QA server');
 
 test('header overlays the hero only at the top and stays clear of Compare', async () => {
-    const browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const browser = await launchBrowser();
     try {
         const page = await browser.newPage({ reducedMotion: 'reduce' });
         const header = page.locator('.site-header');
@@ -55,7 +55,7 @@ async function assertFallbackLayout(page, navigation) {
 
 for (const javaScriptEnabled of [false, true]) {
     test(`storefront navigation remains usable with JavaScript ${javaScriptEnabled ? 'on' : 'off'}`, async () => {
-        const browser = await chromium.launch({ channel: 'chrome', headless: true });
+        const browser = await launchBrowser();
         try {
             const context = await browser.newContext({ javaScriptEnabled });
             const page = await context.newPage();
@@ -106,7 +106,7 @@ for (const javaScriptEnabled of [false, true]) {
 }
 
 test('fallback layout guard detects navigation overlapping page content', async () => {
-    const browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const browser = await launchBrowser();
     try {
         const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 900 } });
         const page = await context.newPage();

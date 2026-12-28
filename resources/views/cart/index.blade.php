@@ -4,7 +4,7 @@
 <section class="commerce-page container">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Cart</span></nav>
 <div class="page-intro"><h1>Your cart.</h1><p>Review your demo products and quantities.</p></div>
-<p class="catalog-notice">Academic demo. Prices and availability are fictional. Stock is checked again at checkout.</p>
+<p class="catalog-notice">Academic demo. Prices are for reference only. Stock quantities are simulated. Stock is checked again at checkout.</p>
 @include('components.commerce-errors')
 @if(!$cart->unitCount)<div class="commerce-empty"><h2>Your cart is empty.</h2><a class="button button-lime" href="{{ route('shop.index') }}">Shop demo products</a></div>
 @else

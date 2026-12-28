@@ -1,5 +1,7 @@
 # Pelan ujian
 
+Kemas kini 28 Disember 2026 — [Katalog dan ujian](qa/CATALOG.md) · [Persediaan UAT](UAT.md). Catatan bertarikh sebelum ini ialah rekod sejarah.
+
 Dikemas kini 2 November 2026. Hasil semasa dalam qa/PHASE_5_RESULTS.md: suite akhir **112 tests/1122 assertions PASS**, dengan 3 browser tests navigasi PASS berasingan selepas penutupan dua minor. Sejarah dalam ENVIRONMENT.md dan qa/PHASE_4_RESULTS.md. NOT_RUN/BLOCKED bukan PASS. MySQL emobility_fyp_testing sahaja, guard sebelum query; fixtures dirollback kecuali owned committed fixtures dengan cleanup tepat. Jangan jalankan suite/browser fixtures secara selari pada schema sama.
 
 | ID | Senario positif / negatif | Fasa | Status |

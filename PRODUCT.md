@@ -1,5 +1,7 @@
 # Konteks produk
 
+Kemas kini 28 Disember 2026 — [Katalog dan ujian](docs/qa/CATALOG.md) · [Persediaan UAT](docs/UAT.md). Catatan bertarikh sebelum ini ialah rekod sejarah.
+
 Electric Mobility Store — Academic Demo ialah prototaip FYP individu: Laravel monolith, Blade tersuai, Tailwind/Vite, Vanilla JavaScript dan MySQL. Autoriti utama ialah EFORGE_FYP_CODEX_MASTER_PROMPT.md; scope setiap fasa memerlukan pengesahan pengguna. Website English, penjelasan teknikal Bahasa Melayu.
 
 Pengguna: guest/customer melayari katalog; customer mendaftar dan log masuk; admin mengurus kategori/produk/pesanan dalam kawasan berperlindungan role. Fasa 3 menyambung home/about/auth Fasa 2 dengan katalog MySQL, carian/penapis/sort/pagination, detail produk, private media dan CRUD admin. Fasa 4 yang diluluskan pengguna menyambung perjalanan Shop → product → cart → login/register → checkout demo → confirmation → My Orders. Semua pautan yang ditawarkan mempunyai destinasi sebenar.

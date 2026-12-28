@@ -1,11 +1,11 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const launchBrowser = require('./launch.cjs');
 
 test('showroom pins fit the overview and link to their own directions', async () => {
     const base = new URL(process.env.QA_BASE_URL || 'http://127.0.0.1:8001');
     assert.equal(base.hostname, '127.0.0.1');
-    const browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const browser = await launchBrowser();
     try {
         const page = await browser.newPage({ reducedMotion: 'reduce' });
         // Layout tests should not depend on third-party tile availability.

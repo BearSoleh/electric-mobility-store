@@ -13,8 +13,12 @@
 @endif
 @if($product->short_description)<p class="product-summary plain-copy">{{ $product->short_description }}</p>@endif
 <dl class="detail-list">@if($product->brand)<div><dt>Brand</dt><dd>{{ $product->brand }}</dd></div>@endif @if($product->sku)<div><dt>SKU</dt><dd>{{ $product->sku }}</dd></div>@endif</dl>
-<p class="catalog-notice">Academic demo. Prices and availability are fictional. Demo ordering only; no payment or real delivery.</p><a class="button button-dark" href="{{ route('shop.category',$product->category->slug) }}">Back to shop</a>
+<p class="catalog-notice">Academic demo. Prices are for reference only. Stock quantities are simulated. Demo ordering only; no payment or real delivery.</p><a class="button button-dark" href="{{ route('shop.category',$product->category->slug) }}">Back to shop</a>
 </div></div>
-<section class="product-description"><h2>About this demo product</h2><p class="plain-copy">{{ $product->description }}</p></section>
+<section class="product-description"><h2>About this demo product</h2><p class="plain-copy">{{ $product->description }}</p>
+@if($source)
+<a class="text-link" href="{{ $source }}" rel="noopener noreferrer" target="_blank">View original listing at EFORGE Bikes ↗</a>
+@endif
+</section>
 </article>
 @endsection

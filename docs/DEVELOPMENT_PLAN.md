@@ -1,5 +1,7 @@
 # Pelan pembangunan
 
+Kemas kini 28 Disember 2026 — [Katalog dan ujian](qa/CATALOG.md) · [Persediaan UAT](UAT.md). Catatan bertarikh sebelum ini ialah rekod sejarah.
+
 Tarikh: 17 Oktober 2026. Anggaran enam minggu; tarikh akademik sebenar mengatasi anggaran ini. Ini perancangan, bukan rekod kerja pelajar yang telah dilakukan.
 
 | Minggu | Fokus | Hasil yang perlu dibuktikan |

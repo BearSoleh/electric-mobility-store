@@ -2,7 +2,9 @@
 
 Prototaip FYP individu berasaskan Laravel, Blade tersuai, Tailwind/Vite dan MySQL. Spesifikasi induk: [EFORGE_FYP_CODEX_MASTER_PROMPT.md](EFORGE_FYP_CODEX_MASTER_PROMPT.md).
 
-**Skop semasa: Fasa 4 siap teknikal; QA dan kemasan Fasa 5 siap dalam skop diperiksa pada 2 November 2026.** Website English dengan **Shop**, katalog/CRUD admin, session cart, checkout akademik, sejarah pesanan sendiri dan pengurusan status pesanan admin. Home/About, authentication dan design Fasa 2/3 dikekalkan. Empat kategori/produk sintetik berlabel DEMO tersedia. Harga/stok rekaan; semua pesanan unpaid/demo tanpa pembayaran atau penghantaran sebenar. EFORGE masih calon klien. Video berizin kekal pending; Fasa 5 penuh belum selesai. Lihat [bukti dan batasan QA Fasa 5](docs/qa/PHASE_5_RESULTS.md).
+**28 Disember 2026** — Katalog MySQL tempatan mengandungi 10 model rujukan EFORGE dengan foto, harga dan spesifikasi. Empat produk sintetik asal disembunyikan. Shop, Compare, Contact, cart, checkout demo dan pesanan admin tersedia. Tiada bayaran atau penghantaran sebenar.
+
+Lihat [rekod katalog dan QA](docs/qa/CATALOG.md), [borang UAT serta pelan rakaman](docs/UAT.md) dan [Railway staging](docs/STAGING.md). Pangkalan data staging berasingan. Railway mengimport katalog sekali pada permulaan versi baharu. Video, kebenaran penerbitan dan UAT sebenar masih menunggu pengesahan.
 
 ## Jalankan pada komputer ini
 
@@ -115,6 +117,6 @@ Session blocking menggunakan OS file lock pada host/fail sistem setempat yang sa
 
 ## Simpanan kod di GitHub
 
-Repository: [BearSoleh/electric-mobility-store](https://github.com/BearSoleh/electric-mobility-store), branch `setup/phase-1`. Simpanan awal sehingga Fasa3 dibenarkan pada18Oktober2026. Pada2November2026, pengguna membenarkan pembaikan dua minor Fasa5 serta commit/push perubahan Fasa4/5 untuk kemas kini klien. Larangan commit/push dalam rekod lama ialah status sejarah sebelum kelulusan ini. Video berizin/UAT masih pending; kelulusan simpanan kod tidak meliputi deployment.
+Repository [BearSoleh/electric-mobility-store](https://github.com/BearSoleh/electric-mobility-store) menggunakan branch `staging` untuk Railway. Rujukan `setup/phase-1` ialah sejarah pembangunan.
 
 Git menyimpan source, migrations, demo seeder, aset konsep sumber dan dokumentasi. `.env`, `.local`, SQL backup, media private yang diupload, runtime storage, vendor/node_modules dan build tidak dimasukkan. Clone repo tidak memulihkan akaun admin atau data MySQL. Pemulihan mesin lain memerlukan setup dependencies/environment serta backup database/media berasingan; jangan reset database sedia ada atau menyalin rahsia ke GitHub.

@@ -29,6 +29,10 @@ su -s /bin/sh www-data -c '
         php artisan db:seed --class=DemoCatalogSeeder --force --no-interaction
         touch storage/app/.catalog-seeded
     fi
+    if [ ! -f storage/app/.eforge-v1 ]; then
+        php artisan db:seed --class=EforgeCatalogSeeder --force --no-interaction
+        touch storage/app/.eforge-v1
+    fi
     php artisan config:cache
     php artisan view:cache
 '

@@ -83,6 +83,6 @@ class CatalogBrowsingTest extends TestCase
     public function test_detail_escapes_text_and_shows_consistent_demo_notice_and_missing_image_fallback(): void
     {
         $product = Product::factory()->create(['name' => '<script>bad()</script>', 'description' => '<img src=x onerror=bad()>', 'main_image_path' => null]);
-        $this->get('/products/'.$product->slug)->assertOk()->assertSee('&lt;script&gt;bad()&lt;/script&gt;', false)->assertSee('&lt;img src=x onerror=bad()&gt;', false)->assertSee('Prices and availability are fictional')->assertSee('product-unavailable.svg')->assertDontSee('<script>bad()</script>', false);
+        $this->get('/products/'.$product->slug)->assertOk()->assertSee('&lt;script&gt;bad()&lt;/script&gt;', false)->assertSee('&lt;img src=x onerror=bad()&gt;', false)->assertSee('Stock quantities are simulated')->assertSee('product-unavailable.svg')->assertDontSee('<script>bad()</script>', false);
     }
 }
