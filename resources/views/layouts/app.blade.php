@@ -6,7 +6,8 @@
     <meta name="description" content="An academic electric mobility storefront. Discover four mobility categories and create your account.">
     <meta name="theme-color" content="#000000">
     <title>@yield('title', 'Electric Mobility Store — Academic Project')</title>
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml" sizes="any">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>

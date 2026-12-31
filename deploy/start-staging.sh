@@ -33,6 +33,10 @@ su -s /bin/sh www-data -c '
         php artisan db:seed --class=EforgeCatalogSeeder --force --no-interaction
         touch storage/app/.eforge-v1
     fi
+    if [ ! -f storage/app/.canva-drafts-v1 ]; then
+        php artisan db:seed --class=CanvaDraftSeeder --force --no-interaction
+        touch storage/app/.canva-drafts-v1
+    fi
     php artisan config:cache
     php artisan view:cache
 '

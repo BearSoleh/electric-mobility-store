@@ -1,13 +1,13 @@
 @extends('layouts.app')
 @section('content')
 <section class="hero" aria-labelledby="hero-title">
-    <img class="hero-media" src="{{ asset('images/demo/electric-mobility-hero.png') }}" alt="An unbranded electric bicycle in warm architectural light, a fictional academic concept." width="1536" height="1024" fetchpriority="high">
+    <video class="hero-media" controls muted loop playsinline preload="none" poster="{{ asset('images/demo/electric-mobility-hero.png') }}" aria-label="EFORGE product showcase" src="{{ asset('video/website%20video.mp4') }}"></video>
     <div class="hero-content container"><div class="hero-copy">
         <h1 id="hero-title"><span>Move forward.</span><span>Ride electric.</span></h1>
         <p>Explore electric bicycles, bikes, scooters and motorcycles.</p>
         <div class="hero-actions"><a class="button button-lime" href="{{ route('shop.index') }}">Shop mobility</a><a class="text-link" href="{{ route('about') }}">About EFORGE</a></div>
     </div></div>
-    <p class="hero-caption">Concept image · Academic project</p>
+    <button class="hero-caption" type="button" hidden data-video-toggle>Play video</button>
 </section>
 <section id="shop" class="shop-section container" aria-labelledby="shop-title">
     <div class="section-heading"><h2 id="shop-title">Find your way to move.</h2><p>Different categories. Different possibilities.<br>Select a category to browse the catalogue.</p></div>

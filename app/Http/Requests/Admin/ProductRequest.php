@@ -50,6 +50,9 @@ class ProductRequest extends FormRequest
     public function after(): array
     {
         return [function (Validator $validator): void {
+            if ($this->boolean('is_active') && str_starts_with((string) $this->route('product')?->demo_key, 'canva-') && ! $validator->errors()->has('price') && Money::toMinorUnits((string) $this->input('price')) === 0) {
+                $validator->errors()->add('price', 'Enter a confirmed price before publishing this draft.');
+            }
             if (! $validator->errors()->has('price') && ! $validator->errors()->has('compare_at_price') && $this->filled('compare_at_price') && Money::toMinorUnits((string) $this->input('compare_at_price')) <= Money::toMinorUnits((string) $this->input('price'))) {
                 $validator->errors()->add('compare_at_price', 'The compare-at price must be greater than the price.');
             }

@@ -32,7 +32,9 @@
                     </div>
                 </section>
             @endforeach
-            @include('components.enquiry')
+            @isset($errors)
+                @include('components.enquiry')
+            @endisset
         </div>
         <div class="footer-bottom">
             <span>Electric Mobility Store — Academic Project</span>
