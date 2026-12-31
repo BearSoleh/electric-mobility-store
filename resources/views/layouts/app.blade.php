@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="An academic electric mobility storefront. Discover four mobility categories and create your account.">
     <meta name="theme-color" content="#000000">
-    <title>@yield('title', 'Electric Mobility Store — Academic Project')</title>
+    <title>@yield('title', 'EFORGE | House of Electric Wheelers')</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="16x16 32x32 48x48">
     <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml" sizes="any">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -3,7 +3,7 @@
 <section class="hero" aria-labelledby="hero-title">
     <video class="hero-media" controls muted loop playsinline preload="none" poster="{{ asset('images/demo/electric-mobility-hero.png') }}" aria-label="EFORGE product showcase" src="{{ asset('video/website%20video.mp4') }}"></video>
     <div class="hero-content container"><div class="hero-copy">
-        <h1 id="hero-title"><span>Move forward.</span><span>Ride electric.</span></h1>
+        <h1 id="hero-title"><span>House of</span> <span>Electric Wheelers.</span></h1>
         <p>Explore electric bicycles, bikes, scooters and motorcycles.</p>
         <div class="hero-actions"><a class="button button-lime" href="{{ route('shop.index') }}">Shop mobility</a><a class="text-link" href="{{ route('about') }}">About EFORGE</a></div>
     </div></div>

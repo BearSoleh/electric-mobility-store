@@ -37,7 +37,7 @@
             @endisset
         </div>
         <div class="footer-bottom">
-            <span>Electric Mobility Store — Academic Project</span>
+            <span>EFORGE · A student-built demo store</span>
             <a href="{{ route('admin.login') }}">Administrator sign in</a>
         </div>
     </div>

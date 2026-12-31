@@ -22,10 +22,10 @@ class PublicPagesTest extends TestCase
     public function test_home_offers_a_real_shop_preview_without_claiming_inventory(): void
     {
         $this->get('/')->assertOk()
-            ->assertSee('Move forward.')->assertSee('Ride electric.')
+            ->assertSee('House of')->assertSee('Electric Wheelers.')
             ->assertSee('Shop mobility')->assertSee('id="shop"', false)
             ->assertSee('Electric Bicycle')->assertSee('Electric Bike')->assertSee('Electric Scooter')->assertSee('Electric Motorcycle')
-            ->assertSee('Concept images')->assertDontSee('Add to cart')->assertSee('Academic Project');
+            ->assertSee('Concept images')->assertDontSee('Add to cart')->assertSee('A student-built demo store');
     }
 
     public function test_contact_provides_two_labelled_pins_without_a_route_between_stores(): void
