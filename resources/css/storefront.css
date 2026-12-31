@@ -6,7 +6,7 @@
 }
 
 .hero::after {
-    background: linear-gradient(90deg, rgb(16 23 20 / .95), rgb(16 23 20 / .75) 38%, transparent 76%);
+    background: linear-gradient(90deg, rgb(0 0 0 / .95), rgb(0 0 0 / .75) 38%, transparent 76%);
 }
 
 .hero h1,
@@ -37,8 +37,8 @@
 
 .category {
     display: block;
-    background: #e7e9dd;
-    border: 1px solid #c9cec1;
+    background: var(--color-white);
+    border: 1px solid #dddddd;
     border-radius: 4px;
 }
 
@@ -50,7 +50,7 @@
     min-height: 66px;
     padding-inline: 14px;
     border: 0;
-    background: var(--forest);
+    background: var(--color-black);
     color: var(--color-white);
     font-weight: 750;
 }
@@ -80,7 +80,7 @@
 
 .catalog-intro {
     padding: clamp(24px, 5vw, 64px);
-    background: linear-gradient(125deg, var(--ink) 54%, var(--forest));
+    background: var(--color-black);
     color: var(--color-white);
     border-inline-start: 5px solid var(--color-accent);
     border-radius: 4px;
@@ -97,7 +97,7 @@
 
 .product-card,
 .product-main-image {
-    border: 1px solid #c9cec1;
+    border: 1px solid #dddddd;
     border-radius: 4px;
 }
 
@@ -120,8 +120,8 @@
 
 .product-detail-price {
     padding: 12px 16px;
-    background: #e7e9dd;
-    border-inline-start: 4px solid var(--forest);
+    background: var(--color-white);
+    border-inline-start: 4px solid var(--color-accent);
 }
 
 @media (max-width: 900px) {

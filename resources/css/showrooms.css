@@ -3,7 +3,7 @@
     position: relative;
     overflow: hidden;
     aspect-ratio: 320 / 244;
-    background: #ecece9;
+    background: var(--color-white);
 }
 .showroom-photo img {
     position: absolute;
@@ -51,7 +51,7 @@
     border-left: 4px solid var(--color-accent);
     padding-left: 10px;
 }
-.store-support, .visit-faq, .academic-note { border-top: 1px solid #d6d8d6; }
+.store-support, .visit-faq, .academic-note { border-top: 1px solid #dddddd; }
 .store-support h2, .visit-faq h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); }
 .store-support h3 { font-size: 1.5rem; }
 .store-support p + h3 { margin-top: 36px; }
@@ -74,7 +74,7 @@
 .store-map.leaflet-container {
     isolation: isolate;
     height: clamp(420px, 34vw, 540px);
-    background: #f1f2ef;
+    background: #f5f5f5;
     font-family: var(--font-sans);
 }
 .store-map .leaflet-tile-pane { filter: saturate(.48) contrast(.88) brightness(1.08); }
@@ -107,7 +107,7 @@
     display: flex;
     justify-content: center;
     gap: clamp(14px, 3vw, 48px);
-    border-bottom: 1px solid #d6d8d6;
+    border-bottom: 1px solid #dddddd;
 }
 .map-options button {
     padding: 16px 0 13px;
@@ -135,7 +135,7 @@
 .showroom-actions { font: 750 .9rem var(--font-ui); }
 .showroom-actions span { margin-left: 2px; }
 .showroom-links a:hover, .site-footer a:hover { text-decoration: underline; }
-.visit-faq details { border-bottom: 1px solid #d6d8d6; }
+.visit-faq details { border-bottom: 1px solid #dddddd; }
 .visit-faq summary {
     display: flex;
     justify-content: space-between;
